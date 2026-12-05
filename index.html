@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1631c4">
+<title>Κουίζ στο Σαλόνι</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;800&family=Fira+Sans+Extra+Condensed:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--st:#1631c4;--st2:#1229b0;--deep:#0a1872;--ink:#fff;--soft:#cdd6ff;--sun:#ffbf1f;--dark:#0e1446;--a:#ff5a36;--b:#ffbf1f;--c:#17c48c;--d:#ff74b4;--panel:rgba(6,16,92,.66);--line:rgba(255,255,255,.17);--gl:max(2.6vw,16px,env(safe-area-inset-left,0px));--gr:max(2.6vw,16px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--st);color:var(--ink);font:16px/1.45 Commissioner,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.disp{font-family:"Fira Sans Extra Condensed","Arial Narrow",Impact,sans-serif;font-weight:900;line-height:1.02;letter-spacing:-.01em}
+.rays{position:fixed;left:50%;top:42%;width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;background:repeating-conic-gradient(var(--st) 0deg 6deg,var(--st2) 6deg 12deg);animation:spin 180s linear infinite;z-index:-2;will-change:transform}
+.vign{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 80% 70% at 50% 42%,rgba(10,24,114,0) 35%,rgba(7,15,80,.78) 100%)}
+body.play .rays,body.ph .rays{animation:none;opacity:.6}
+@keyframes spin{to{transform:rotate(360deg)}}
+section{height:100%}
+.marks{display:flex;gap:10px}
+.mk{width:clamp(34px,3.6vw,56px);aspect-ratio:1;border-radius:12px;display:grid;place-items:center;background:var(--k);box-shadow:0 4px 0 rgba(0,0,0,.25);flex:none}
+.mk svg,.shp svg{width:60%;fill:var(--dark)}
+.k0{--k:var(--a)}.k1{--k:var(--b)}.k2{--k:var(--c)}.k3{--k:var(--d)}.kx{--k:#e3e7ff}
+.big{font-size:clamp(52px,8vw,150px);color:var(--sun);margin:0;text-shadow:0 6px 0 var(--deep)}
+.sub{font-size:clamp(17px,1.5vw,24px);color:var(--soft);max-width:32em;margin:0}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:700;background:#fff;color:var(--dark);white-space:nowrap}
+.go{width:100%;border:0;border-radius:18px;padding:16px;font-size:clamp(26px,2.4vw,40px);background:var(--sun);color:var(--dark);box-shadow:0 7px 0 #b37f00}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.go:active:not(:disabled),.role:active{transform:translateY(4px);box-shadow:0 3px 0 #b37f00}
+.link{background:none;border:0;color:var(--soft);text-decoration:underline;padding:4px 0;font-size:14px;justify-self:center}
+.av{width:34px;height:34px;border-radius:50%;background:var(--pc);color:var(--dark);display:grid;place-items:center;font-weight:800;flex:none}
+#pick{display:grid;place-content:center;justify-items:center;gap:clamp(16px,3vh,30px);padding:32px var(--gr) 32px var(--gl);text-align:center;overflow:auto}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;width:min(100%,760px)}
+.role{background:#fff;color:var(--dark);border:0;border-radius:22px;padding:22px 20px;display:grid;gap:6px;justify-items:center;box-shadow:0 8px 0 var(--deep);transition:transform .12s}
+.role:hover,.role:focus-visible{transform:translateY(-3px)}
+.role svg{width:84px;height:60px}
+.role b{font-size:22px}
+.role span{color:#47507e;font-size:15px}
+#host{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.bar{display:flex;align-items:center;gap:12px;padding:12px var(--gr) 10px var(--gl);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:6px;font-size:clamp(20px,1.7vw,30px);color:var(--sun)}
+.brand .mk{width:16px;border-radius:4px;box-shadow:none}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-right:auto}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-weight:600;font-size:clamp(14px,1.1vw,19px);white-space:nowrap}
+.mc{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:5px 6px 5px 14px;font-size:15px;font-weight:600}
+.eq{display:flex;gap:3px;align-items:flex-end;height:18px}
+.eq i{width:4px;height:5px;background:var(--sun);border-radius:2px}
+.mc.on .eq i{animation:eq .45s ease-in-out infinite alternate}
+.mc.on .eq i:nth-child(2){animation-delay:-.2s}
+.mc.on .eq i:nth-child(3){animation-delay:-.35s}
+.mc.on .eq i:nth-child(4){animation-delay:-.1s}
+@keyframes eq{to{height:18px}}
+.mc button,.fs{border:0;background:#fff;color:var(--dark);border-radius:99px;padding:5px 12px;font-weight:700;font-size:14px}
+.fs{background:var(--panel);color:#fff;border:1px solid var(--line);padding:7px 14px}
+.conn{font-size:14px;color:var(--soft);display:flex;align-items:center;gap:6px;white-space:nowrap;font-weight:600}
+.conn::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--dot,#8892c8)}
+.cap{min-height:clamp(54px,7.5vh,90px);display:grid;place-items:center;padding:8px var(--gr) max(10px,env(safe-area-inset-bottom,0px)) var(--gl);background:rgba(5,12,70,.78)}
+.cap p{margin:0;font-size:clamp(16px,1.45vw,26px);text-align:center;max-width:75ch;font-weight:600}
+.hmain{padding:4px var(--gr) 14px var(--gl);min-height:0}
+.lobby{height:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,3vw,56px)}
+.lobL{display:grid;gap:16px;align-self:center}
+.lobL .big{font-size:clamp(48px,min(7vw,12vh),132px)}
+.join{display:flex;gap:clamp(16px,2vw,32px);align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(14px,1.5vw,24px)}
+.qr{width:clamp(140px,min(15vw,30vh),270px);aspect-ratio:1;background:#fff;border-radius:16px;padding:10px;flex:none;display:grid;place-items:center;color:var(--dark);font-size:13px;text-align:center}
+.qr svg{width:100%;height:100%;display:block}
+.jtx{display:grid;gap:4px}
+.jtx p{margin:0;font-size:clamp(15px,1.3vw,22px);color:var(--soft)}
+.jtx .url{color:#fff;font-weight:800;overflow-wrap:anywhere}
+.jtx .warn{color:#ffd9cf}
+.jtx .code{font-size:clamp(56px,6.5vw,124px);color:var(--sun);letter-spacing:.08em;margin:2px 0 0}
+.lobR{display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:10px;min-height:0;height:100%}
+.lobS{overflow:auto;display:grid;gap:12px;align-content:start;padding:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,1.5vw,24px)}
+.card h3{margin:0 0 10px;font-size:clamp(17px,1.3vw,22px)}
+.plist{display:flex;flex-wrap:wrap;gap:10px;min-height:40px;align-content:flex-start}
+.pc{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.09);border-radius:99px;padding:3px 10px 3px 3px;font-weight:600}
+.pc .av{width:28px;height:28px}
+.pc.new{animation:pop .4s}
+.pc small{color:var(--soft);font-weight:400}
+.pc button{border:0;background:none;color:var(--soft);font-size:20px;line-height:1;padding:0 2px}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+.empty{color:var(--soft);margin:0}
+.addl{display:flex;gap:8px;margin-top:12px}
+.addl input,select{flex:1;background:#fff;color:var(--dark);border:0;border-radius:12px;padding:10px 12px;font-size:16px}
+.note{font-size:14px;color:var(--soft);margin:10px 0 0}
+.set{display:grid;gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row>span{width:100%;font-size:14px;color:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:99px;padding:6px 12px;font-size:14px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--sun);color:var(--dark);border-color:var(--sun)}
+.qwrap{height:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(230px,21vw,380px);gap:clamp(14px,1.6vw,28px)}
+.qmain{display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(12px,1.8vh,22px);min-height:0}
+.qcard{background:#fff;color:var(--dark);border-radius:26px;padding:clamp(18px,2.2vw,40px);padding-right:clamp(120px,11vw,190px);position:relative;box-shadow:0 8px 0 var(--deep);min-height:clamp(150px,27vh,310px);display:grid;align-content:center}
+.qtext{font-size:clamp(30px,3.6vw,72px);margin:0}
+.ring{position:absolute;right:clamp(16px,1.6vw,32px);top:50%;transform:translateY(-50%);width:clamp(90px,8.4vw,150px);aspect-ratio:1;transition:opacity .3s}
+.ring.wait{opacity:.35}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}
+.ring .bg{stroke:#e4e8fb}
+.ring .fg{stroke:var(--st);stroke-linecap:round;transition:stroke-dashoffset .3s linear}
+.ring.hot .fg{stroke:var(--a)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(36px,3.4vw,64px)}
+.plates{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:clamp(10px,1.2vw,20px);min-height:0}
+.plate{background:var(--k);color:var(--dark);border:0;border-radius:20px;display:flex;align-items:center;gap:clamp(10px,1.1vw,20px);padding:clamp(12px,1.4vw,26px);box-shadow:0 7px 0 rgba(0,0,0,.28);position:relative;transition:opacity .4s,transform .4s,box-shadow .4s;min-height:0;text-align:left}
+.shp{width:clamp(42px,4vw,76px);aspect-ratio:1;flex:none;display:grid;place-items:center;background:rgba(255,255,255,.38);border-radius:14px}
+.lt{font-family:"Fira Sans Extra Condensed",sans-serif;font-weight:900;font-size:clamp(24px,2.3vw,44px);opacity:.5}
+.pt{font-size:clamp(20px,2.2vw,44px);font-weight:800;line-height:1.12}
+.cnt{position:absolute;top:10px;right:12px;background:var(--dark);color:#fff;border-radius:99px;min-width:38px;padding:3px 10px;text-align:center;font-weight:800;font-size:clamp(15px,1.3vw,22px)}
+.plates.rv .plate.no{background:rgba(255,255,255,.1);color:rgba(255,255,255,.55);box-shadow:none;transform:scale(.97)}
+.plates.rv .plate.no .shp{background:rgba(255,255,255,.1)}
+.plates.rv .plate.no .shp svg{fill:rgba(255,255,255,.45)}
+.plates.rv .plate.yes{box-shadow:0 0 0 6px #fff,0 12px 0 rgba(0,0,0,.3);transform:scale(1.02)}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;min-height:0}
+.side h3{margin:0;font-size:clamp(16px,1.2vw,21px);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.side h3 span{color:var(--sun);font-size:.85em;white-space:nowrap}
+.sl{overflow:auto;display:grid;align-content:start;gap:6px;margin:0;padding:0;list-style:none}
+.sp{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:6px 10px 6px 6px;border-radius:14px;background:rgba(255,255,255,.07);font-weight:600;font-size:clamp(15px,1.1vw,20px);border:2px solid transparent;text-align:left;width:100%;color:#fff;transition:background .3s}
+.sp .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp .sc{font-variant-numeric:tabular-nums;color:var(--soft)}
+.sp.done{background:rgba(255,191,31,.24)}
+.sp.off{opacity:.45}
+.tag{font-size:13px;font-weight:800;background:var(--sun);color:var(--dark);border-radius:99px;padding:2px 9px;white-space:nowrap}
+.tag.z{background:rgba(255,255,255,.18);color:#fff}
+.tog{border:2px dashed rgba(255,255,255,.4)}
+.tog.on{border-style:solid;border-color:var(--c);background:rgba(23,196,140,.28)}
+.next{width:100%;border:0;border-radius:14px;padding:13px;font-size:clamp(18px,1.5vw,26px);font-weight:800;background:var(--sun);color:var(--dark)}
+.next.ghost{background:rgba(255,255,255,.12);color:#fff;font-size:16px;padding:10px}
+.hint{font-size:13px;color:var(--soft);margin:8px 0 0}
+.intro{height:100%;display:grid;place-content:center;justify-items:center;gap:22px;text-align:center}
+.rdy{font-size:clamp(34px,4vw,72px);margin:0}
+.board{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:16px;width:min(100%,1150px);margin:0 auto}
+.board h2,.end h2{font-size:clamp(42px,5.4vw,110px);color:var(--sun);margin:0;text-shadow:0 5px 0 var(--deep)}
+.lb{list-style:none;margin:0;padding:0;display:grid;gap:12px;align-content:start;overflow:auto}
+.lb li{display:grid;grid-template-columns:1.6em auto minmax(0,1fr) auto;align-items:center;gap:14px;font-size:clamp(18px,1.7vw,32px);font-weight:700}
+.lb .rk{color:var(--sun);text-align:right;font-size:1.4em}
+.lb .av{width:clamp(36px,3vw,54px);height:clamp(36px,3vw,54px)}
+.barw{height:clamp(12px,1.4vh,20px);background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin-top:6px}
+.barw i{display:block;height:100%;background:var(--pc);border-radius:99px;transition:width 1.2s}
+.lb .pts{font-variant-numeric:tabular-nums;white-space:nowrap}
+.end{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;text-align:center}
+.pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:clamp(10px,1.6vw,28px);width:min(100%,980px);margin:0 auto;min-height:0}
+.pod>div{display:grid;justify-items:center;gap:6px}
+.pod .av{width:clamp(56px,5.6vw,100px);height:clamp(56px,5.6vw,100px);font-size:clamp(24px,2.5vw,44px)}
+.pod .nm{font-weight:800;font-size:clamp(18px,1.9vw,34px);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod .sc{font-size:clamp(15px,1.3vw,22px);color:var(--soft)}
+.blk{width:100%;border-radius:18px 18px 0 0;background:#fff;color:var(--dark);display:grid;place-items:start center;padding-top:8px;font-size:clamp(40px,5vw,96px)}
+.p1 .blk{height:clamp(120px,28vh,310px);background:var(--sun)}
+.p2 .blk{height:clamp(90px,20vh,220px)}
+.p3 .blk{height:clamp(64px,14vh,160px)}
+.rest{margin:0;color:var(--soft);font-size:clamp(15px,1.3vw,22px)}
+.endb{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.endb .next{width:auto;padding:13px 26px}
+#phone{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.pbar{display:flex;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top,0px)) var(--gr) 10px var(--gl);background:rgba(5,12,70,.66)}
+.pbar .nm{font-weight:800;margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:18px}
+.pbar .sc{font-weight:800;color:var(--sun);white-space:nowrap}
+.pmain{padding:14px var(--gr) max(16px,env(safe-area-inset-bottom,0px)) var(--gl);display:grid;min-height:0;overflow:auto}
+.ps{display:grid;place-content:center;justify-items:center;text-align:center;gap:16px}
+.ps h2{font-size:clamp(34px,10vw,60px);margin:0;color:var(--sun)}
+.ps p{margin:0;font-size:18px;color:var(--soft);max-width:22em}
+.ps .av{width:84px;height:84px;font-size:38px}
+.pform{display:grid;gap:12px;width:min(100%,380px)}
+.pform label{font-size:14px;color:var(--soft);text-align:left;margin-bottom:-6px}
+.pform input{background:#fff;color:var(--dark);border:0;border-radius:14px;padding:14px;font-size:20px;text-align:center}
+.pform #cdIn{font-family:"Fira Sans Extra Condensed",sans-serif;font-weight:900;font-size:30px;letter-spacing:.2em;padding:8px}
+.sw{display:grid;grid-template-columns:repeat(4,44px);gap:12px;justify-content:center}
+.sw button{width:44px;height:44px;border-radius:50%;border:3px solid transparent;background:var(--pc)}
+.sw button[aria-pressed=true]{border-color:#fff;box-shadow:inset 0 0 0 3px var(--dark)}
+.err{margin:0;color:#ffd0c4;min-height:1.4em}
+.pq{display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px}
+.pqh{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;color:var(--soft)}
+.pqh b{color:var(--sun);font-size:26px;font-variant-numeric:tabular-nums}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;min-height:min(66vh,560px)}
+.pgrid .plate{flex-direction:column;justify-content:center;text-align:center;gap:6px;padding:12px 8px}
+.pgrid .shp{width:min(15vw,64px)}
+.pgrid .pt{font-size:clamp(16px,4.4vw,22px)}
+.pgrid .plate:active{transform:translateY(4px);box-shadow:0 3px 0 rgba(0,0,0,.28)}
+.res{border-radius:26px;padding:30px 20px;color:var(--dark);background:var(--k);display:grid;place-content:center;justify-items:center;gap:12px;text-align:center}
+.res h2{font-size:clamp(44px,13vw,80px);margin:0}
+.res p{margin:0;font-size:19px;font-weight:600;max-width:20em}
+.res .shp{width:96px;border-radius:22px}
+.res .pts{font-size:clamp(56px,18vw,110px)}
+#conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+@media (prefers-reduced-motion:reduce){.rays,.mc.on .eq i,.pc.new{animation:none}}
+@media (max-width:899px),(max-height:540px){
+body{overflow:auto}
+#host{height:auto;min-height:100%}
+.lobby,.qwrap{grid-template-columns:minmax(0,1fr);height:auto}
+.lobR{height:auto}
+.join{flex-wrap:wrap}
+.plates{min-height:300px}
+.side{min-height:220px}
+.qcard{padding-right:clamp(110px,24vw,140px)}
+.board,.end{height:auto}
+}
+</style>
+</head>
+<body>
+<div class="rays" aria-hidden="true"></div><div class="vign" aria-hidden="true"></div>
+
+<section id="pick" hidden>
+  <div class="marks" id="pickMarks"></div>
+  <h1 class="disp big">Κουίζ στο Σαλόνι</h1>
+  <p class="sub">Το τηλεπαιχνίδι του σπιτιού. Η τηλεόραση δείχνει τις ερωτήσεις και ο παρουσιαστής τις διαβάζει δυνατά. Τα κινητά γίνονται κουμπιά απάντησης.</p>
+  <div class="roles">
+    <button class="role" id="asTv"><svg viewBox="0 0 84 60"><rect x="4" y="4" width="76" height="44" rx="6" fill="#1631c4"/><rect x="12" y="11" width="60" height="12" rx="3" fill="#fff"/><rect x="12" y="27" width="28" height="7" rx="2" fill="#ff5a36"/><rect x="44" y="27" width="28" height="7" rx="2" fill="#ffbf1f"/><rect x="12" y="37" width="28" height="7" rx="2" fill="#17c48c"/><rect x="44" y="37" width="28" height="7" rx="2" fill="#ff74b4"/><rect x="30" y="51" width="24" height="5" rx="2" fill="#0e1446"/></svg><b>Αυτή είναι η τηλεόραση</b><span>Δείχνει τις ερωτήσεις και μιλάει ο παρουσιαστής</span></button>
+    <button class="role" id="asPhone"><svg viewBox="0 0 84 60"><rect x="26" y="2" width="32" height="56" rx="7" fill="#0e1446"/><rect x="30" y="9" width="11" height="19" rx="2" fill="#ff5a36"/><rect x="43" y="9" width="11" height="19" rx="2" fill="#ffbf1f"/><rect x="30" y="31" width="11" height="19" rx="2" fill="#17c48c"/><rect x="43" y="31" width="11" height="19" rx="2" fill="#ff74b4"/></svg><b>Παίζω από το κινητό</b><span>Απαντάς με τα τέσσερα χρωματιστά κουμπιά</span></button>
+  </div>
+</section>
+
+<section id="host" hidden>
+  <header class="bar">
+    <div class="brand" id="brand"></div>
+    <div class="meta" id="hMeta"></div>
+    <div class="mc" id="mc"><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span>Παρουσιαστής</span><button id="mcBtn">Σίγαση</button></div>
+    <div class="conn" id="conn">Σύνδεση…</div>
+    <button class="fs" id="fsBtn">Πλήρης οθόνη</button>
+  </header>
+  <main class="hmain" id="hMain"></main>
+  <footer class="cap"><p id="cap" aria-live="polite"></p></footer>
+</section>
+
+<section id="phone" hidden>
+  <header class="pbar"><span id="pAv"></span><span class="nm" id="pName">Κουίζ στο Σαλόνι</span><span class="sc" id="pScore"></span></header>
+  <main class="pmain" id="pMain"></main>
+</section>
+
+<canvas id="conf" aria-hidden="true"></canvas>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const rid = () => Math.random().toString(36).slice(2, 10);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pickOne = a => a[Math.floor(Math.random() * a.length)];
+const LS = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PREFIX = 'kouizsaloni-';
+
+const CATS = { gen:'Γενικές γνώσεις', gr:'Ελλάδα', dis:'Disney & Pixar', geo:'Γεωγραφία', sci:'Επιστήμη & φύση', film:'Σινεμά & μουσική', sport:'Αθλητισμός', sea:'Θάλασσα' };
+// [κατηγορία, ερώτηση, [σωστή, λάθος, λάθος, λάθος], σχόλιο παρουσιαστή]
+const Q = [
+['gen','Πόσες ώρες έχει μια εβδομάδα;',['168','144','172','186'],'Επτά μέρες επί είκοσι τέσσερις ώρες κάνουν 168.'],
+['gen','Τι μετράει το βαρόμετρο;',['Την ατμοσφαιρική πίεση','Τη θερμοκρασία','Την υγρασία','Την ταχύτητα του ανέμου'],'Όταν η πίεση πέφτει απότομα, συνήθως έρχεται κακοκαιρία.'],
+['gen','Πόσες πλευρές έχει το σήμα STOP;',['8','6','5','10'],'Είναι ένα κόκκινο κανονικό οκτάγωνο.'],
+['gen','Ποιο ζώο λένε «το πλοίο της ερήμου»;',['Την καμήλα','Το άλογο','Τον ελέφαντα','Το γαϊδούρι'],'Μπορεί να μείνει μέρες χωρίς νερό και μετά να πιει πάνω από εκατό λίτρα.'],
+['gen','Ποιο είναι το νόμισμα της Ιαπωνίας;',['Το γιεν','Το γουόν','Το γιουάν','Η ρουπία'],'Το γουόν είναι της Κορέας και το γιουάν της Κίνας.'],
+['gen','Πόσα χρόνια γάμου γιορτάζουν οι «χρυσοί γάμοι»;',['50','25','40','60'],'Στα 25 χρόνια είναι οι ασημένιοι γάμοι.'],
+['gen','Ποια γλώσσα μιλούν στη Βραζιλία;',['Πορτογαλικά','Ισπανικά','Γαλλικά','Ιταλικά'],'Είναι η μεγαλύτερη πορτογαλόφωνη χώρα του κόσμου.'],
+['gen','Πόσα πόδια έχει μια αράχνη;',['8','6','10','12'],'Τα έντομα έχουν έξι. Οι αράχνες δεν είναι έντομα!'],
+['gen','Τι χρώμα βγαίνει αν ανακατέψεις μπλε και κίτρινο;',['Πράσινο','Μωβ','Πορτοκαλί','Καφέ'],'Κόκκινο και κίτρινο δίνουν πορτοκαλί.'],
+['gen','Πόσα λεπτά έχει μια μέρα;',['1.440','1.200','2.400','960'],'Είκοσι τέσσερις ώρες επί εξήντα λεπτά.'],
+['gr','Ποιο είναι το μεγαλύτερο νησί της Ελλάδας;',['Η Κρήτη','Η Εύβοια','Η Λέσβος','Η Ρόδος'],'Δεύτερη σε μέγεθος έρχεται η Εύβοια.'],
+['gr','Ποιο είναι το μεγαλύτερο ποτάμι που κυλάει ολόκληρο μέσα στην Ελλάδα;',['Ο Αλιάκμονας','Ο Αχελώος','Ο Πηνειός','Ο Αξιός'],'Ο Αλιάκμονας έχει μήκος περίπου τριακόσια χιλιόμετρα.'],
+['gr','Σε ποια πόλη δολοφονήθηκε ο Ιωάννης Καποδίστριας;',['Στο Ναύπλιο','Στην Αίγινα','Στην Αθήνα','Στην Πάτρα'],'Έγινε το 1831, έξω από την εκκλησία του Αγίου Σπυρίδωνα.'],
+['gr','Σε ποιο νησί είναι το Αχίλλειο, το παλάτι της Σίσσυ;',['Στην Κέρκυρα','Στη Ρόδο','Στη Σύρο','Στην Κρήτη'],'Η αυτοκράτειρα Ελισάβετ το αφιέρωσε στον ήρωα Αχιλλέα.'],
+['gr','Πόσες οριζόντιες ρίγες έχει η ελληνική σημαία;',['9','7','5','11'],'Πέντε μπλε και τέσσερις λευκές.'],
+['gr','Ποιο νησί φημίζεται για τη μαστίχα του;',['Η Χίος','Η Σάμος','Η Λέσβος','Η Ικαρία'],'Η μαστίχα βγαίνει από τα μαστιχόδεντρα της νότιας Χίου.'],
+['gr','Ποια πόλη λέμε «Συμπρωτεύουσα»;',['Τη Θεσσαλονίκη','Την Πάτρα','Τη Λάρισα','Το Ηράκλειο'],'Είναι η δεύτερη μεγαλύτερη πόλη της χώρας.'],
+['gr','Ποιος έγραψε τον «Ύμνο εις την Ελευθερίαν»;',['Ο Διονύσιος Σολωμός','Ο Κωστής Παλαμάς','Ο Ανδρέας Κάλβος','Ο Οδυσσέας Ελύτης'],'Οι πρώτες του στροφές έγιναν ο εθνικός μας ύμνος.'],
+['gr','Πόσα Νόμπελ Λογοτεχνίας έχουν πάρει Έλληνες;',['2','1','3','4'],'Ο Σεφέρης το 1963 και ο Ελύτης το 1979.'],
+['gr','Ποιος θεός του Ολύμπου κρατούσε την τρίαινα;',['Ο Ποσειδώνας','Ο Δίας','Ο Άρης','Ο Ήφαιστος'],'Με την τρίαινα ξεσήκωνε φουρτούνες και σεισμούς.'],
+['gr','Ποιο νησί λένε «νησί των Ιπποτών»;',['Τη Ρόδο','Την Κω','Τη Νάξο','Την Κέρκυρα'],'Οι Ιππότες του Αγίου Ιωάννη έχτισαν εκεί το Παλάτι του Μεγάλου Μαγίστρου.'],
+['dis','Πώς λένε τον καουμπόη στο «Toy Story»;',['Γούντι','Μπαζ','Ρεξ','Σλίνκι'],'Ο Μπαζ Λάιτγιερ είναι ο διαστημικός του φίλος.'],
+['dis','Τι ζώο είναι ο Ντάμπο;',['Ελεφαντάκι','Ποντικάκι','Ελαφάκι','Κουταβάκι'],'Πετάει χάρη στα τεράστια αυτιά του.'],
+['dis','Ποια πριγκίπισσα χάνει το γοβάκι της στη σκάλα;',['Η Σταχτοπούτα','Η Χιονάτη','Η Ωραία Κοιμωμένη','Η Ραπουνζέλ'],'Και το γοβάκι της ήταν γυάλινο.'],
+['dis','Πώς λένε την αδερφή της Έλσας στο «Ψυχρά κι Ανάποδα»;',['Άννα','Μοάνα','Μπελ','Άριελ'],'Η Άννα ανεβαίνει στα παγωμένα βουνά για να φέρει πίσω την Έλσα.'],
+['dis','Πώς λένε τον αρουραίο-σεφ στο «Ratatouille»;',['Ρέμι','Εμίλ','Γκουστό','Λινγκουίνι'],'Κρύβεται κάτω από το καπέλο του Λινγκουίνι και τον κουμαντάρει από τα μαλλιά.'],
+['dis','Στο «Up», τι σηκώνει το σπίτι του Καρλ στον ουρανό;',['Χιλιάδες μπαλόνια','Ένας ανεμοστρόβιλος','Ένα ελικόπτερο','Ένας πύραυλος'],'Ο Καρλ πουλούσε μπαλόνια για χρόνια.'],
+['dis','Πώς λένε τον παπαγάλο του Τζαφάρ στον «Αλαντίν»;',['Ιάγος','Άμπου','Ράτζα','Ζαζού'],'Ο Άμπου είναι ο πίθηκος του Αλαντίν και ο Ράτζα η τίγρη της Γιασμίν.'],
+['dis','Ποιο ρομπότ μένει μόνο του να καθαρίζει τη Γη σε ταινία της Pixar;',['Ο WALL-E','Ο Μπέιμαξ','Ο R2-D2','Ο Μπαζ'],'Το όνομά του βγαίνει από τα αρχικά της δουλειάς του στα αγγλικά: μαζεύει σκουπίδια.'],
+['dis','Πώς λένε τον κακό θείο του Σίμπα;',['Σκαρ','Μουφάσα','Ραφίκι','Πούμπα'],'Τον Σίμπα τον μεγαλώνουν ο Τιμόν και ο Πούμπα με το «Χακούνα Ματάτα».'],
+['dis','Στο «Coco», ποιο όργανο ονειρεύεται να παίζει ο Μιγκέλ;',['Κιθάρα','Τρομπέτα','Βιολί','Ακορντεόν'],'Η ταινία γιορτάζει τη Μέρα των Νεκρών του Μεξικού.'],
+['dis','Στο «Τα Μυαλά που Κουβαλάς», τι χρώμα έχει η Λύπη;',['Μπλε','Πράσινο','Κόκκινο','Μωβ'],'Ο Θυμός είναι κόκκινος και η Αηδία πράσινη.'],
+['dis','Πώς λένε την ξεχασιάρα ψαρούλα στο «Ψάχνοντας τον Νέμο»;',['Ντόρι','Μάρλιν','Σκουίρτ','Μπρους'],'Αργότερα πήρε και δική της ταινία, το «Ψάχνοντας τη Ντόρι».'],
+['geo','Ποιο είναι το μεγαλύτερο ποτάμι της Ευρώπης;',['Ο Βόλγας','Ο Δούναβης','Ο Ρήνος','Ο Δνείπερος'],'Ο Βόλγας ξεπερνά τα τρεισήμισι χιλιάδες χιλιόμετρα.'],
+['geo','Ποια είναι η πρωτεύουσα του Καναδά;',['Η Οτάβα','Το Τορόντο','Το Μόντρεαλ','Το Βανκούβερ'],'Το Τορόντο είναι η μεγαλύτερη πόλη, αλλά όχι η πρωτεύουσα.'],
+['geo','Ποιο είναι το μικρότερο κράτος του κόσμου;',['Το Βατικανό','Το Μονακό','Το Σαν Μαρίνο','Το Λιχτενστάιν'],'Έχει έκταση κάτω από μισό τετραγωνικό χιλιόμετρο.'],
+['geo','Ποια είναι η πρωτεύουσα της Λετονίας;',['Η Ρίγα','Το Βίλνιους','Το Ταλίν','Το Ελσίνκι'],'Η παλιά πόλη της Ρίγας είναι μνημείο της UNESCO.'],
+['geo','Ποιο είναι το ψηλότερο βουνό του κόσμου;',['Το Έβερεστ','Το Κ2','Το Κιλιμάντζαρο','Το Μον Μπλαν'],'Ξεπερνά τα 8.800 μέτρα.'],
+['geo','Σε ποια θάλασσα επιπλέεις χωρίς προσπάθεια, από το πολύ αλάτι;',['Στη Νεκρά Θάλασσα','Στην Ερυθρά Θάλασσα','Στη Μαύρη Θάλασσα','Στη Βαλτική'],'Είναι σχεδόν δέκα φορές πιο αλμυρή από τον ωκεανό.'],
+['geo','Σε ποια χώρα βρίσκεται η Πράγα;',['Στην Τσεχία','Στην Πολωνία','Στην Αυστρία','Στην Ουγγαρία'],'Τη λένε και «πόλη των εκατό πύργων».'],
+['geo','Ποια είναι η πρωτεύουσα της Τουρκίας;',['Η Άγκυρα','Η Κωνσταντινούπολη','Η Σμύρνη','Η Αττάλεια'],'Η Άγκυρα έγινε πρωτεύουσα το 1923.'],
+['geo','Ποια χώρα μοιάζει με μπότα στον χάρτη;',['Η Ιταλία','Η Χιλή','Η Νορβηγία','Η Πορτογαλία'],'Και η μύτη της μπότας κοιτάζει τη Σικελία.'],
+['geo','Ποια είναι η μεγαλύτερη χώρα του κόσμου σε έκταση;',['Η Ρωσία','Ο Καναδάς','Η Κίνα','Οι ΗΠΑ'],'Απλώνεται σε έντεκα ζώνες ώρας.'],
+['sci','Ποιος πλανήτης είναι πιο κοντά στον Ήλιο;',['Ο Ερμής','Η Αφροδίτη','Ο Άρης','Η Γη'],'Ο πιο ζεστός όμως είναι η Αφροδίτη, λόγω της πυκνής ατμόσφαιράς της.'],
+['sci','Πόσες καρδιές έχει ένα χταπόδι;',['3','1','2','8'],'Και το αίμα του είναι μπλε!'],
+['sci','Ποιο αέριο παίρνουν τα φυτά από τον αέρα;',['Το διοξείδιο του άνθρακα','Το οξυγόνο','Το άζωτο','Το ήλιο'],'Με τη φωτοσύνθεση το κάνουν σάκχαρα και βγάζουν οξυγόνο.'],
+['sci','Ποιο είναι το μεγαλύτερο όργανο του ανθρώπινου σώματος;',['Το δέρμα','Το συκώτι','Οι πνεύμονες','Ο εγκέφαλος'],'Σε έναν ενήλικα ζυγίζει μερικά κιλά.'],
+['sci','Ποιο χημικό στοιχείο έχει το σύμβολο Au;',['Ο χρυσός','Ο άργυρος','Το αλουμίνιο','Ο χαλκός'],'Από το λατινικό aurum. Ο άργυρος είναι Ag.'],
+['sci','Ποιο είναι το πιο γρήγορο ζώο της στεριάς;',['Το τσιτάχ','Το λιοντάρι','Η αντιλόπη','Ο λαγός'],'Ξεπερνά τα εκατό χιλιόμετρα την ώρα σε μικρές αποστάσεις.'],
+['sci','Πόσο κάνει το φως του Ήλιου να φτάσει στη Γη;',['Περίπου 8 λεπτά','Περίπου 8 δευτερόλεπτα','Περίπου 1 ώρα','Περίπου 1 μέρα'],'Τον Ήλιο τον βλέπουμε όπως ήταν πριν από οκτώ λεπτά.'],
+['sci','Ποιος διατύπωσε τη θεωρία της σχετικότητας;',['Ο Άλμπερτ Αϊνστάιν','Ο Ισαάκ Νεύτων','Ο Νίκολα Τέσλα','Ο Γαλιλαίος'],'Από εκεί βγαίνει και η διάσημη εξίσωση E ίσον m c τετράγωνο.'],
+['sci','Τι είναι η φάλαινα;',['Θηλαστικό','Ψάρι','Ερπετό','Αμφίβιο'],'Αναπνέει αέρα και θηλάζει τα μικρά της.'],
+['sci','Σε πόσους βαθμούς Κελσίου παγώνει το νερό;',['0','4','-10','32'],'Το 32 είναι οι βαθμοί Φαρενάιτ.'],
+['film','Ποιος σκηνοθέτησε τον «Τιτανικό» του 1997;',['Ο Τζέιμς Κάμερον','Ο Στίβεν Σπίλμπεργκ','Ο Κρίστοφερ Νόλαν','Ο Ρίντλεϊ Σκοτ'],'Η ταινία κέρδισε έντεκα Όσκαρ.'],
+['film','Ποιο συγκρότημα τραγουδούσε το «Mamma Mia»;',['Οι ABBA','Οι Queen','Οι Bee Gees','Οι Beatles'],'Η ταινία «Mamma Mia!» γυρίστηκε στη Σκόπελο και στη Σκιάθο.'],
+['film','Ποιος έγραψε τη μουσική του «Αλέξη Ζορμπά»;',['Ο Μίκης Θεοδωράκης','Ο Μάνος Χατζιδάκις','Ο Βαγγέλης','Ο Σταύρος Ξαρχάκος'],'Το συρτάκι της ταινίας χορεύεται σε όλο τον κόσμο.'],
+['film','Ποιος Έλληνας πήρε Όσκαρ για τη μουσική των «Δρόμων της Φωτιάς»;',['Ο Βαγγέλης','Ο Μίκης Θεοδωράκης','Ο Μάνος Χατζιδάκις','Ο Γιάννης Μαρκόπουλος'],'Ο Χατζιδάκις είχε πάρει Όσκαρ νωρίτερα, για τα «Παιδιά του Πειραιά».'],
+['film','Ποιο είναι το πραγματικό όνομα του Iron Man;',['Τόνι Σταρκ','Στιβ Ρότζερς','Μπρους Μπάνερ','Πίτερ Πάρκερ'],'Ο Στιβ Ρότζερς είναι ο Captain America.'],
+['film','Ποιος ήταν ο τραγουδιστής των Queen;',['Ο Φρέντι Μέρκιουρι','Ο Μικ Τζάγκερ','Ο Έλτον Τζον','Ο Ντέιβιντ Μπόουι'],'Την ιστορία του είπε η ταινία «Bohemian Rhapsody».'],
+['film','Ποιος έπαιξε τον Τζακ στον «Τιτανικό»;',['Ο Λεονάρντο Ντι Κάπριο','Ο Μπραντ Πιτ','Ο Τομ Κρουζ','Ο Τζόνι Ντεπ'],'Τη Ρόουζ την έπαιξε η Κέιτ Γουίνσλετ.'],
+['film','Σε ποια σειρά ταινιών είναι ο Τζακ Σπάροου;',['Πειρατές της Καραϊβικής','Ιντιάνα Τζόουνς','Ο Άρχοντας των Δαχτυλιδιών','Χάρι Πότερ'],'Τον υποδύθηκε ο Τζόνι Ντεπ.'],
+['film','Πόσες χορδές έχει μια κλασική κιθάρα;',['6','4','5','12'],'Το μπουζούκι έχει τρία ή τέσσερα ζευγάρια χορδές.'],
+['sport','Ποια χρονιά πήρε η Εθνική Ελλάδας το Euro;',['2004','2000','2008','1996'],'Στον τελικό νίκησε την Πορτογαλία με ένα μηδέν, με γκολ του Χαριστέα.'],
+['sport','Πόσοι παίκτες κάθε ομάδας είναι στο γήπεδο στο μπάσκετ;',['5','6','7','4'],'Στο βόλεϊ είναι έξι.'],
+['sport','Πόσους κύκλους έχει το σήμα των Ολυμπιακών Αγώνων;',['5','4','6','7'],'Συμβολίζουν τις ηπείρους που ενώνονται στους Αγώνες.'],
+['sport','Σε ποιο άθλημα διαπρέπει ο Στέφανος Τσιτσιπάς;',['Τένις','Μπάσκετ','Κολύμβηση','Στίβο'],'Έχει φτάσει σε τελικούς Grand Slam.'],
+['sport','Πόση είναι η απόσταση του μαραθωνίου;',['Περίπου 42 χλμ.','Περίπου 21 χλμ.','Περίπου 35 χλμ.','Περίπου 50 χλμ.'],'Ακριβώς σαράντα δύο χιλιόμετρα και εκατόν ενενήντα πέντε μέτρα.'],
+['sport','Ποιον λένε «Greek Freak»;',['Τον Γιάννη Αντετοκούνμπο','Τον Νίκο Γκάλη','Τον Βασίλη Σπανούλη','Τον Θοδωρή Παπαλουκά'],'Το 2021 πήρε το πρωτάθλημα του NBA με τους Μιλγουόκι Μπακς.'],
+['sport','Πού έγιναν οι Ολυμπιακοί Αγώνες του 2024;',['Στο Παρίσι','Στο Λος Άντζελες','Στο Τόκιο','Στο Λονδίνο'],'Οι επόμενοι θερινοί Αγώνες θα γίνουν στο Λος Άντζελες, το 2028.'],
+['sport','Πόσα λεπτά κρατάει κανονικά ένας αγώνας ποδοσφαίρου;',['90','80','100','60'],'Δύο ημίχρονα των σαράντα πέντε λεπτών, συν τις καθυστερήσεις.'],
+['sport','Πόσες τρύπες έχει ένα κανονικό γήπεδο γκολφ;',['18','9','12','24'],'Τα μικρότερα γήπεδα έχουν συχνά μόνο εννιά.'],
+['sport','Σε ποιο άθλημα υπάρχει το «σλαμ ντανκ»;',['Μπάσκετ','Βόλεϊ','Τένις','Χάντμπολ'],'Είναι το κάρφωμα της μπάλας μέσα στο καλάθι.'],
+['sea','Τι μετράμε σε κόμβους στη θάλασσα;',['Την ταχύτητα','Το βάθος','Την απόσταση','Το βάρος του φορτίου'],'Ένας κόμβος είναι ένα ναυτικό μίλι την ώρα.'],
+['sea','Πόσα μέτρα είναι ένα ναυτικό μίλι;',['1.852','1.609','1.000','2.000'],'Τα 1.609 μέτρα είναι το μίλι της στεριάς.'],
+['sea','Πώς λέγεται στα αγγλικά η αριστερή πλευρά του πλοίου;',['Port','Starboard','Bow','Stern'],'Η δεξιά πλευρά λέγεται starboard.'],
+['sea','Τι χρώμα έχει το φως ναυσιπλοΐας στη δεξιά πλευρά του πλοίου;',['Πράσινο','Κόκκινο','Λευκό','Κίτρινο'],'Στην αριστερή πλευρά το φως είναι κόκκινο.'],
+['sea','Ποιο είναι το βαθύτερο σημείο των ωκεανών;',['Η Τάφρος των Μαριανών','Η Ελληνική Τάφρος','Η Τάφρος του Πουέρτο Ρίκο','Η Τάφρος της Ιάβας'],'Φτάνει σχεδόν τα έντεκα χιλιάδες μέτρα βάθος.'],
+['sea','Ποια λέξη φωνάζει στον ασύρματο ένα πλοίο σε άμεσο κίνδυνο;',['Mayday','Pan-Pan','Sécurité','Roger'],'Το Pan-Pan είναι για επείγουσα κατάσταση χωρίς άμεσο κίνδυνο ζωής.'],
+['sea','Ποιο είναι το μεγαλύτερο ψάρι του κόσμου;',['Ο φαλαινοκαρχαρίας','Ο λευκός καρχαρίας','Η γαλάζια φάλαινα','Το σαλάχι μάντα'],'Η γαλάζια φάλαινα είναι μεγαλύτερη, αλλά είναι θηλαστικό!'],
+['sea','Πώς λέγεται το μπροστινό μέρος του πλοίου;',['Πλώρη','Πρύμνη','Καρίνα','Κουβέρτα'],'Το πίσω μέρος λέγεται πρύμνη.'],
+['sea','Σε ποια πόλη ήταν ο Φάρος, ένα από τα επτά θαύματα του αρχαίου κόσμου;',['Στην Αλεξάνδρεια','Στη Ρόδο','Στην Αθήνα','Στην Καρχηδόνα'],'Στη Ρόδο ήταν ένα άλλο θαύμα, ο Κολοσσός.'],
+['sea','Πόσοι ωκεανοί υπάρχουν στη Γη;',['5','4','6','7'],'Ειρηνικός, Ατλαντικός, Ινδικός, Αρκτικός και Νότιος.']
+];
+const LET = ['Α','Β','Γ','Δ'], LETN = ['Άλφα','Βήτα','Γάμμα','Δέλτα'];
+const SH = ['<svg viewBox="0 0 40 40"><path d="M20 5 36 34H4z"/></svg>','<svg viewBox="0 0 40 40"><path d="M20 3 37 20 20 37 3 20z"/></svg>','<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16"/></svg>','<svg viewBox="0 0 40 40"><rect x="5" y="5" width="30" height="30" rx="3"/></svg>'];
+const PCOL = ['#ff5a36','#ffbf1f','#17c48c','#ff74b4','#5fd0ff','#c79bff','#ff9a3d','#ffffff'];
+const OPEN = ['Πάμε παρακάτω.','Προσοχή τώρα.','Ας δούμε την επόμενη.','Αυτή είναι για δυνατούς λύτες.','Συγκέντρωση!'];
+const cleanName = n => String(n ?? '').replace(/[\u0000-\u001f\u007f-\u009f​-‏‪-‮⁠-⁤﻿]/g, '').trim().slice(0, 16);
+const cleanCol = c => PCOL.includes(c) ? c : PCOL[0];
+const cleanId = s => typeof s === 'string' ? s.replace(/[^a-z0-9]/gi, '').slice(0, 20) : '';
+const marks = () => SH.map((s, i) => `<span class="mk k${i}">${s}</span>`).join('');
+const av = p => `<span class="av" style="--pc:${cleanCol(p.col)}">${esc(Array.from(p.name || '?')[0].toUpperCase())}</span>`;
+
+let role = null;
+const H = { gid: '', phase: 'lobby', set: { cats: Object.keys(CATS), count: 15, time: 20, voice: 'auto', sfx: true }, players: {}, deck: [], n: -1, cur: null, answers: {}, res: {}, local: {}, fast: null, left: 0, reading: false, used: [], qStart: 0, deadline: 0, prevVoice: 'auto' };
+const sv = LS.get('kq-set');
+if (sv && typeof sv === 'object') {
+  if (Array.isArray(sv.cats)) { const c = sv.cats.filter(k => k in CATS); if (c.length) H.set.cats = c; }
+  if ([10, 15, 20].includes(sv.count)) H.set.count = sv.count;
+  if ([15, 20, 30].includes(sv.time)) H.set.time = sv.time;
+  if (typeof sv.voice === 'string') H.set.voice = sv.voice;
+  if (typeof sv.sfx === 'boolean') H.set.sfx = sv.sfx;
+}
+const saveSet = () => LS.set('kq-set', H.set);
+
+/* ---------- libraries from CDN: PeerJS (connection) and QR codes ---------- */
+function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.async = true; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+async function loadFirst(urls, ok) { for (const u of urls) { if (ok()) return true; try { await loadScript(u); } catch (e) {} } return ok(); }
+const PeerCls = () => window.Peer || (window.peerjs && window.peerjs.Peer) || null;
+const peerReady = loadFirst(['https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js', 'https://cdn.jsdelivr.net/npm/peerjs@1.5.2/dist/peerjs.min.js'], () => !!PeerCls());
+const qrReady = loadFirst(['https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js', 'https://unpkg.com/qrcode-generator@1.4.4/qrcode.js'], () => typeof window.qrcode === 'function');
+function qrSVG(text) {
+  const q = window.qrcode(0, 'M'); q.addData(text); q.make();
+  const n = q.getModuleCount(); let d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
+  return `<svg viewBox="-1 -1 ${n + 2} ${n + 2}" shape-rendering="crispEdges" role="img" aria-label="Κωδικός QR για τα κινητά"><path d="${d}" fill="#0e1446"/></svg>`;
+}
+let net = 'wait', CODE = null;
+const isFile = location.protocol === 'file:';
+const baseUrl = location.href.split(/[?#]/)[0];
+const joinUrl = () => `${baseUrl}?k=${CODE}`;
+
+/* ---------- voice (browser speech, Greek) ---------- */
+const synthOK = 'speechSynthesis' in window;
+let voices = [], speaking = false;
+function loadVoices() {
+  if (!synthOK) return;
+  try { voices = speechSynthesis.getVoices().filter(v => /^el([-_]|$)/i.test(v.lang)).sort((a, b) => (/natural|online|neural/i.test(b.name) ? 1 : 0) - (/natural|online|neural/i.test(a.name) ? 1 : 0)); } catch (e) { voices = []; }
+  if (role === 'tv' && H.phase === 'lobby') updVoiceUI();
+}
+if (synthOK) { loadVoices(); try { speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch (e) { speechSynthesis.onvoiceschanged = loadVoices; } }
+const curVoice = () => H.set.voice === 'off' ? null : (voices.find(v => v.name === H.set.voice) || voices[0] || null);
+function chunk(t) {
+  const parts = t.match(/[^.!;?…]+[.!;?…]*\s*/g) || [t], out = [];
+  for (const p of parts) { if (out.length && (out[out.length - 1] + p).length < 200) out[out.length - 1] += p; else out.push(p); }
+  return out.map(s => s.trim()).filter(Boolean);
+}
+function say(text, quiet = 0, keepCap = false) {
+  if (!keepCap) setCap(text);
+  const v = synthOK && curVoice();
+  if (!v) return sleep(quiet);
+  const p = new Promise(res => {
+    try {
+      speechSynthesis.cancel();
+      setTimeout(() => {
+        try {
+          speechSynthesis.resume();
+          const parts = chunk(text);
+          parts.forEach((t, i) => {
+            const u = new SpeechSynthesisUtterance(t);
+            u.voice = v; u.lang = v.lang; u.rate = 1;
+            if (i === 0) u.onstart = () => { speaking = true; renderMc(); };
+            const done = () => { speaking = false; renderMc(); res(); };
+            u.onerror = done;
+            if (i === parts.length - 1) u.onend = done;
+            speechSynthesis.speak(u);
+          });
+        } catch (e) { res(); }
+      }, 60);
+    } catch (e) { res(); }
+  });
+  return Promise.race([p, sleep(6000 + text.length * 100)]);
+}
+function hush() { try { speechSynthesis.cancel(); } catch (e) {} speaking = false; renderMc(); }
+function setCap(t) { const c = $('cap'); if (c) c.textContent = t; }
+function renderMc() {
+  const mc = $('mc'); if (!mc) return;
+  mc.classList.toggle('on', speaking);
+  $('mcBtn').textContent = speaking ? 'Σταμάτα' : (H.set.voice === 'off' ? 'Φωνή' : 'Σίγαση');
+}
+$('mcBtn').onclick = () => {
+  if (speaking) return hush();
+  if (H.set.voice === 'off') H.set.voice = H.prevVoice || 'auto'; else { H.prevVoice = H.set.voice; H.set.voice = 'off'; }
+  saveSet(); renderMc(); const s = $('voiceSel'); if (s) s.value = H.set.voice;
+};
+$('fsBtn').onclick = () => { try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (e) {} };
+document.addEventListener('fullscreenchange', () => { $('fsBtn').textContent = document.fullscreenElement ? 'Έξοδος' : 'Πλήρης οθόνη'; });
+let wake = null;
+async function keepAwake() { try { if ('wakeLock' in navigator && !wake && document.visibilityState === 'visible') { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); } } catch (e) {} }
+
+/* ---------- sound effects ---------- */
+let AC = null;
+function ensureAudio() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) { AC = null; } }
+function tone(f, t0, dur, type = 'triangle', vol = .07) {
+  const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + t0;
+  o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + dur + .05);
+}
+const FX = {
+  tick: () => tone(1046, 0, .08, 'square', .035),
+  lock: () => { tone(660, 0, .07); tone(990, .06, .1); },
+  join: () => { tone(523, 0, .08); tone(784, .07, .14); },
+  whoosh: () => [392, 523, 659].forEach((f, i) => tone(f, i * .06, .2, 'triangle', .05)),
+  good: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, i * .08, .32)),
+  bad: () => [392, 311].forEach((f, i) => tone(f, i * .16, .38, 'sawtooth', .035)),
+  fanfare: () => [523, 523, 523, 659, 784, 1046].forEach((f, i) => tone(f, i * .12, .3, 'square', .035))
+};
+function sfx(k) { if (!H.set.sfx || !AC) return; try { FX[k]?.(); } catch (e) {} }
+document.addEventListener('pointerdown', () => { if (role === 'tv') ensureAudio(); keepAwake(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && role) keepAwake(); });
+
+/* ---------- roles ---------- */
+$('pickMarks').innerHTML = marks();
+$('brand').innerHTML = `<span class="marks" style="gap:3px">${marks()}</span><span class="disp">Κουίζ στο Σαλόνι</span>`;
+function setRole(r) {
+  role = r; LS.set('kq-role', r);
+  $('pick').hidden = !!r; $('host').hidden = r !== 'tv'; $('phone').hidden = r !== 'phone';
+  document.body.className = r === 'tv' ? 'tv' : r === 'phone' ? 'ph' : '';
+  if (r === 'tv') hostInit();
+  if (r === 'phone') phoneInit();
+}
+function switchRole() { LS.set('kq-role', null); location.href = baseUrl; }
+$('asTv').onclick = () => { ensureAudio(); setRole('tv'); };
+$('asPhone').onclick = () => setRole('phone');
+
+/* ---------- host: connection ---------- */
+let peer = null;
+const conns = new Map(); // DataConnection -> player id
+const newCode = () => String(1000 + Math.floor(Math.random() * 9000));
+async function hostNet() {
+  if (!(await peerReady)) { net = 'none'; netChanged(); return; }
+  const P = PeerCls();
+  let code = /^\d{4}$/.test(LS.get('kq-code') || '') ? LS.get('kq-code') : newCode(), tries = 0;
+  const open = () => {
+    const p = new P(PREFIX + code, { debug: 0 });
+    peer = p;
+    p.on('open', () => { CODE = code; LS.set('kq-code', code); net = 'ok'; netChanged(); });
+    p.on('connection', c => hostConn(c));
+    p.on('disconnected', () => { if (p !== peer) return; net = 'wait'; netChanged(); setTimeout(() => { try { if (!p.destroyed) p.reconnect(); } catch (e) {} }, 1500); });
+    p.on('error', err => {
+      if (p !== peer) return;
+      if (err && err.type === 'unavailable-id') { try { p.destroy(); } catch (e) {} tries++; if (tries > 1) code = newCode(); setTimeout(open, tries > 1 ? 100 : 3000); }
+      else if (err && ['network', 'server-error', 'socket-error', 'socket-closed'].includes(err.type)) { net = 'wait'; netChanged(); setTimeout(() => { try { if (!p.destroyed && p.disconnected) p.reconnect(); } catch (e) {} }, 4000); }
+    });
+  };
+  open();
+}
+function hostConn(c) {
+  c.on('data', d => onPhoneData(c, d));
+  c.on('close', () => dropConn(c));
+  c.on('error', () => dropConn(c));
+}
+function onPhoneData(c, d) {
+  if (!d || typeof d !== 'object') return;
+  if (d.t === 'hello') {
+    const id = cleanId(d.pid), nm = cleanName(d.nm), col = cleanCol(d.col);
+    if (!id || !nm || id.startsWith('loc')) return;
+    for (const [cc, pid] of conns) if (pid === id && cc !== c) { conns.delete(cc); try { cc.close(); } catch (e) {} }
+    conns.set(c, id);
+    let pl = H.players[id];
+    if (!pl) { pl = H.players[id] = { name: nm, col, score: 0, local: false, on: true }; sfx('join'); }
+    else { pl.name = nm; pl.col = col; pl.on = true; }
+    if (d.a) takeAnswer(id, d.a);
+    playersChanged(); sendState(c);
+  } else if (d.t === 'ans') {
+    const id = conns.get(c); if (id && takeAnswer(id, d)) { sfx('lock'); updSide(); }
+  }
+}
+function takeAnswer(id, a) {
+  if (H.phase !== 'question' || !a || typeof a !== 'object' || a.g !== H.gid || a.n !== H.n || id in H.answers) return false;
+  if (!Number.isInteger(a.c) || a.c < 0 || a.c > 3) return false;
+  H.answers[id] = { c: a.c, ms: performance.now() - H.qStart }; return true;
+}
+function dropConn(c) {
+  const id = conns.get(c); conns.delete(c);
+  if (!id || [...conns.values()].includes(id)) return;
+  const pl = H.players[id]; if (!pl) return;
+  if (H.phase === 'lobby') delete H.players[id]; else pl.on = false;
+  playersChanged();
+}
+function playersChanged() { if (H.phase === 'lobby') updLobbyPlayers(); else updSide(); pushHost(); }
+function stateMsg() {
+  const g = { gid: H.gid, ph: H.phase, n: H.n, tot: H.deck.length, left: H.left, rd: H.reading ? 1 : 0, sc: {} };
+  for (const [id, p] of Object.entries(H.players)) g.sc[id] = p.score;
+  if (H.cur && (H.phase === 'question' || H.phase === 'reveal')) { g.q = H.cur.q; g.o = H.cur.o; }
+  if (H.phase === 'reveal') { g.ca = H.cur.a; g.res = H.res; }
+  if (H.phase === 'end') { const r = ranked(); g.win = r.filter(p => p.score === r[0]?.score).map(p => p.name).join(', '); }
+  return { t: 'state', g };
+}
+function sendState(c) { try { if (c.open) c.send(stateMsg()); } catch (e) {} }
+function pushHost() {
+  if (role !== 'tv') return;
+  const m = stateMsg();
+  for (const c of conns.keys()) { try { if (c.open) c.send(m); } catch (e) {} }
+  LS.set('kq-game', { at: Date.now(), gid: H.gid, phase: H.phase, n: H.n, deck: H.deck, used: H.used, players: H.players });
+}
+function netChanged() { renderConn(); if (role === 'tv' && H.phase === 'lobby') { updJoin(); updLobbyPlayers(); } }
+function renderConn() {
+  const c = $('conn'); if (!c) return;
+  c.textContent = net === 'none' ? 'Χωρίς κινητά' : net === 'ok' ? `Κωδικός ${CODE}` : 'Σύνδεση…';
+  c.style.setProperty('--dot', net === 'ok' ? '#17c48c' : net === 'none' ? '#ff5a36' : '#ffbf1f');
+}
+
+/* ---------- host: game ---------- */
+let tick = null, flow = 0;
+const seenChips = new Set();
+function hostInit() {
+  const g = LS.get('kq-game');
+  if (g && typeof g === 'object' && Date.now() - (+g.at || 0) < 4 * 3600e3 && ['intro', 'question', 'reveal', 'board'].includes(g.phase) && Array.isArray(g.deck) && g.deck.length && g.players && typeof g.players === 'object') {
+    H.gid = String(g.gid || ''); H.deck = g.deck.filter(i => Number.isInteger(i) && Q[i]); H.n = Math.min(+g.n || 0, H.deck.length - 1); H.used = Array.isArray(g.used) ? g.used : [];
+    for (const [id, p] of Object.entries(g.players)) if (p && typeof p === 'object') H.players[cleanId(id)] = { name: cleanName(p.name) || '?', col: cleanCol(p.col), score: +p.score || 0, local: !!p.local, on: !!p.local };
+    H.phase = 'board';
+  }
+  renderHost(); pushHost(); hostNet(); keepAwake();
+  if (!tick) tick = setInterval(hostTick, 200);
+}
+function ranked() {
+  const a = Object.entries(H.players).map(([id, p]) => ({ id, ...p })).sort((x, y) => y.score - x.score || x.name.localeCompare(y.name, 'el'));
+  return a.map(p => ({ ...p, rank: 1 + a.filter(q => q.score > p.score).length }));
+}
+function renderHost() {
+  document.body.classList.toggle('play', H.phase !== 'lobby');
+  const m = $('hMeta'), main = $('hMain');
+  const pills = { lobby: [], intro: ['Ξεκινάμε'], question: [`Ερώτηση ${H.n + 1} από ${H.deck.length}`, CATS[H.cur?.c] || ''], reveal: [`Ερώτηση ${H.n + 1} από ${H.deck.length}`, CATS[H.cur?.c] || ''], board: [`Μετά από ${H.n + 1} ερωτήσεις`], end: ['Τέλος παιχνιδιού'] }[H.phase] || [];
+  m.innerHTML = pills.map(t => `<span class="pill">${esc(t)}</span>`).join('');
+  if (H.phase === 'lobby') { main.innerHTML = lobbyHTML(); updJoin(); updLobbyPlayers(); updVoiceUI(); setCap('Μόλις μπουν όλοι οι παίκτες, πατήστε «Ξεκινάμε!»'); }
+  else if (H.phase === 'intro') main.innerHTML = `<div class="intro"><div class="marks">${marks()}</div><h1 class="disp big">Κουίζ στο Σαλόνι</h1><p class="disp rdy">Ετοιμαστείτε!</p><div class="plist" style="justify-content:center">${ranked().map(p => `<span class="pc">${av(p)}${esc(p.name)}</span>`).join('')}</div></div>`;
+  else if (H.phase === 'question' || H.phase === 'reveal') { main.innerHTML = qHTML(); updTimer(); updSide(); }
+  else if (H.phase === 'board') main.innerHTML = boardHTML();
+  else if (H.phase === 'end') main.innerHTML = endHTML();
+  renderMc(); renderConn();
+}
+function lobbyHTML() {
+  const s = H.set;
+  return `<div class="lobby"><div class="lobL"><div class="marks">${marks()}</div><h1 class="disp big">Κουίζ στο Σαλόνι</h1>
+  <p class="sub">Σωστή απάντηση 100 πόντοι, και το πιο γρήγορο χέρι παίρνει 50 μπόνους.</p>
+  <div class="join"><div class="qr" id="qr">Φόρτωση…</div><div class="jtx" id="jtx"></div></div></div>
+  <div class="lobR"><div class="lobS"><div class="card"><h3>Παίκτες <span id="pcount"></span></h3><div class="plist" id="lobP"></div>
+  <form class="addl" id="addL"><input id="addName" maxlength="16" placeholder="Παίκτης χωρίς κινητό" autocomplete="off"><button class="btn">Προσθήκη</button></form><p class="note" id="roomNote"></p></div>
+  <div class="card set"><div class="row"><span>Κατηγορίες</span>${Object.entries(CATS).map(([k, v]) => `<button class="chip" data-cat="${k}" aria-pressed="${s.cats.includes(k)}">${esc(v)}</button>`).join('')}</div>
+  <div class="two"><div class="row"><span>Ερωτήσεις</span>${[10, 15, 20].map(n => `<button class="chip" data-count="${n}" aria-pressed="${s.count === n}">${n}</button>`).join('')}</div>
+  <div class="row"><span>Χρόνος ανά ερώτηση</span>${[15, 20, 30].map(n => `<button class="chip" data-time="${n}" aria-pressed="${s.time === n}">${n} δευτ.</button>`).join('')}</div></div>
+  <div class="row"><span>Φωνή παρουσιαστή</span><select id="voiceSel" aria-label="Φωνή παρουσιαστή"></select><button class="btn" data-act="test">Δοκιμή</button><button class="chip" data-act="sfx" aria-pressed="${s.sfx}">Ήχοι εφέ</button></div>
+  <p class="note" id="voiceNote" style="margin:0"></p></div></div>
+  <button class="go disp" id="goBtn" data-act="start">Ξεκινάμε!</button>
+  <button class="link" data-act="role">Αυτή η οθόνη δεν είναι η τηλεόραση;</button></div></div>`;
+}
+async function updJoin() {
+  const qr = $('qr'), jt = $('jtx'); if (!qr) return;
+  if (isFile) { qr.innerHTML = 'Χωρίς QR'; jt.innerHTML = `<p class="warn">Η σελίδα άνοιξε από αρχείο στον υπολογιστή, οπότε τα κινητά δεν μπορούν να τη βρουν. Ανεβάστε την στο internet (π.χ. GitHub Pages) και ανοίξτε την από εκεί.</p>${net === 'ok' ? `<p class="code disp">${esc(CODE)}</p>` : ''}`; return; }
+  if (net === 'none') { qr.innerHTML = 'Χωρίς σύνδεση'; jt.innerHTML = '<p class="warn">Δεν φόρτωσε η σύνδεση με τα κινητά. Ελέγξτε το internet και ανανεώστε τη σελίδα, ή παίξτε με παίκτες χωρίς κινητό.</p>'; return; }
+  if (net !== 'ok') { qr.innerHTML = 'Φόρτωση…'; jt.innerHTML = '<p>Ετοιμάζω τον κωδικό του παιχνιδιού…</p>'; return; }
+  jt.innerHTML = `<p>Σκανάρετε με την κάμερα του κινητού</p><p>ή ανοίξτε <span class="url">${esc(baseUrl.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</span></p><p>με κωδικό παιχνιδιού</p><p class="code disp">${esc(CODE)}</p>`;
+  const ok = await qrReady;
+  if ($('qr') !== qr) return;
+  try { qr.innerHTML = ok ? qrSVG(joinUrl()) : 'Χωρίς QR: γράψτε τη διεύθυνση'; } catch (e) { qr.textContent = 'Χωρίς QR'; }
+}
+function updLobbyPlayers() {
+  const el = $('lobP'); if (!el) return;
+  const ps = Object.entries(H.players);
+  $('pcount').textContent = ps.length ? `(${ps.length})` : '';
+  el.innerHTML = ps.length ? ps.map(([id, p]) => { const n = !seenChips.has(id); seenChips.add(id); return `<span class="pc${n ? ' new' : ''}">${av(p)}${esc(p.name)}${p.local ? ` <small>χωρίς κινητό</small><button data-rm="${id}" aria-label="Αφαίρεση">×</button>` : ''}</span>`; }).join('') : '<p class="empty">Κανείς ακόμα. Οι παίκτες εμφανίζονται εδώ μόλις μπουν από το κινητό τους.</p>';
+  $('goBtn').disabled = !ps.length;
+  $('roomNote').textContent = 'Όποιος δεν έχει κινητό μπαίνει από εδώ: λέει την απάντηση δυνατά και πατάτε ότι τη βρήκε.';
+}
+function updVoiceUI() {
+  const sel = $('voiceSel'), n = $('voiceNote'); if (!sel) return;
+  const opts = [['auto', 'Αυτόματη ελληνική φωνή'], ...voices.map(v => [v.name, v.name.replace(/^Microsoft\s+/, '').replace(/\s*-\s*Greek.*$/i, '')]), ['off', 'Χωρίς φωνή (μόνο λεζάντες)']];
+  sel.innerHTML = opts.map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join('');
+  sel.value = opts.some(o => o[0] === H.set.voice) ? H.set.voice : 'auto';
+  n.textContent = !synthOK ? 'Αυτός ο browser δεν έχει φωνή. Ο παρουσιαστής θα «μιλάει» με λεζάντες.' : voices.length ? '' : 'Δεν βρέθηκε ελληνική φωνή σε αυτόν τον browser, οπότε ο παρουσιαστής θα «μιλάει» με λεζάντες. Το Microsoft Edge έχει πολύ φυσικές ελληνικές φωνές.';
+}
+function qHTML() {
+  const c = H.cur, rv = H.phase === 'reveal', counts = [0, 0, 0, 0];
+  for (const a of Object.values(H.answers)) counts[a.c]++;
+  return `<div class="qwrap"><div class="qmain"><div class="qcard"><h2 class="disp qtext">${esc(c.q)}</h2>
+  <div class="ring" id="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" id="ringFg" cx="50" cy="50" r="44" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><b class="disp" id="ringN"></b></div></div>
+  <div class="plates${rv ? ' rv' : ''}">${c.o.map((o, i) => `<div class="plate k${i}${rv ? (i === c.a ? ' yes' : ' no') : ''}"><span class="shp">${SH[i]}</span><span class="lt">${LET[i]}</span><span class="pt">${esc(o)}</span>${rv ? `<span class="cnt">${counts[i]}</span>` : ''}</div>`).join('')}</div></div>
+  <aside class="side" id="side"></aside></div>`;
+}
+function updTimer() {
+  const ring = $('ring'); if (!ring) return;
+  const T = H.set.time, left = H.phase === 'question' ? (H.reading ? T : H.left) : H.left;
+  $('ringN').textContent = left;
+  $('ringFg').setAttribute('stroke-dashoffset', (276.5 * (1 - left / T)).toFixed(1));
+  ring.classList.toggle('wait', H.phase === 'question' && H.reading);
+  ring.classList.toggle('hot', H.phase === 'question' && !H.reading && left <= 5);
+}
+function updSide() {
+  const el = $('side'); if (!el) return;
+  const ps = ranked(), rv = H.phase === 'reveal';
+  const phones = ps.filter(p => !p.local && p.on), nAns = phones.filter(p => p.id in H.answers).length, hasLocal = ps.some(p => p.local);
+  el.innerHTML = `<h3>${rv ? 'Αποτελέσματα' : 'Παίκτες'}<span>${!rv && phones.length ? `${nAns} από ${phones.length} απάντησαν` : ''}</span></h3>
+  <ul class="sl">${ps.map(p => {
+    if (rv && p.local) { const on = !!H.local[p.id]; return `<li><button class="sp tog${on ? ' on' : ''}" data-loc="${p.id}">${av(p)}<span class="nm">${esc(p.name)}</span><span class="tag${on ? '' : ' z'}">${on ? '+100' : 'Το βρήκε;'}</span><span class="sc">${p.score}</span></button></li>`; }
+    let cls = 'sp', tag = '';
+    if (!p.local && !p.on) cls += ' off';
+    if (H.phase === 'question' && p.id in H.answers) { cls += ' done'; tag = '<span class="tag">Κλείδωσε</span>'; }
+    if (rv && !p.local) { const r = H.res[p.id]; tag = r > 0 ? `<span class="tag">+${r}</span>` : `<span class="tag z">${r === 0 ? 'Λάθος' : 'Δεν απάντησε'}</span>`; }
+    return `<li class="${cls}">${av(p)}<span class="nm">${esc(p.name)}</span>${tag || '<span></span>'}<span class="sc">${p.score}</span></li>`;
+  }).join('')}</ul>
+  <div>${rv ? `<button class="next" data-act="next">Επόμενη</button><p class="hint">${hasLocal ? 'Πατήστε όσους παίκτες χωρίς κινητό το βρήκαν, μετά «Επόμενη».' : 'Συνεχίζει μόνο του σε λίγο. Πλήκτρο: κενό.'}</p>` : `<button class="next ghost" data-act="skip">Τέλος χρόνου</button>`}</div>`;
+}
+function boardHTML() {
+  const r = ranked(), max = Math.max(1, ...r.map(p => p.score));
+  return `<div class="board"><h2 class="disp">Βαθμολογία</h2><ol class="lb">${r.map(p => `<li><span class="rk disp">${p.rank}</span>${av(p)}<div><span>${esc(p.name)}</span><div class="barw"><i style="width:${Math.max(2, p.score / max * 100)}%;--pc:${cleanCol(p.col)}"></i></div></div><span class="pts">${p.score} π.</span></li>`).join('')}</ol>
+  <div class="endb"><button class="next" data-act="next">Επόμενη ερώτηση</button><button class="next ghost" style="width:auto;padding:13px 22px" data-act="lobby">Λόμπι</button></div></div>`;
+}
+function endHTML() {
+  const r = ranked(), top = r.filter(p => p.score === r[0]?.score);
+  const slot = (p, k) => p ? `<div class="p${k}">${av(p)}<span class="nm">${esc(p.name)}</span><span class="sc">${p.score} πόντοι</span><div class="blk disp">${p.rank}</div></div>` : '<div></div>';
+  const rest = r.slice(3);
+  return `<div class="end"><h2 class="disp">${top.length > 1 ? 'Ισοπαλία στην κορυφή!' : `Πρώτη θέση: ${esc(r[0]?.name)}!`}</h2>
+  <div><div class="pod">${slot(r[1], 2)}${slot(r[0], 1)}${slot(r[2], 3)}</div>${rest.length ? `<p class="rest">Ακολουθούν: ${rest.map(p => `${esc(p.name)} (${p.score})`).join(', ')}</p>` : ''}</div>
+  <div class="endb"><button class="next" data-act="again">Νέο παιχνίδι</button><button class="next ghost" style="width:auto;padding:13px 22px" data-act="lobby">Πίσω στο λόμπι</button></div></div>`;
+}
+function hostTick() {
+  if (role !== 'tv' || H.phase !== 'question' || H.reading) return;
+  const left = Math.max(0, Math.ceil((H.deadline - performance.now()) / 1000));
+  if (left !== H.left) { H.left = left; updTimer(); pushHost(); if (left <= 5 && left > 0) sfx('tick'); }
+  if (left <= 0) return reveal(true);
+  if (allAnswered()) reveal(false);
+}
+function allAnswered() {
+  const ps = Object.entries(H.players);
+  if (!ps.length || ps.some(([, p]) => p.local)) return false;
+  const on = ps.filter(([, p]) => p.on);
+  return on.length > 0 && on.every(([id]) => id in H.answers);
+}
+async function startGame() {
+  if (!Object.keys(H.players).length) return;
+  ensureAudio(); keepAwake();
+  const tok = ++flow;
+  const pool = Q.map((q, i) => i).filter(i => H.set.cats.includes(Q[i][0]));
+  let fresh = pool.filter(i => !H.used.includes(i));
+  if (fresh.length < H.set.count) { H.used = H.used.filter(i => !pool.includes(i)); fresh = pool; }
+  H.deck = shuffle(fresh).slice(0, H.set.count); H.used.push(...H.deck);
+  for (const p of Object.values(H.players)) p.score = 0;
+  H.gid = rid(); H.n = -1; H.phase = 'intro'; H.left = 0;
+  renderHost(); pushHost(); sfx('fanfare');
+  const names = Object.values(H.players).map(p => p.name), hasLocal = Object.values(H.players).some(p => p.local);
+  const t = `Καλησπέρα σας και καλώς ήρθατε στο Κουίζ στο Σαλόνι! Απόψε παίζουν: ${names.join(', ')}. Έχουμε ${H.deck.length} ερωτήσεις και ${H.set.time} δευτερόλεπτα για την καθεμία. Η σωστή απάντηση παίρνει εκατό πόντους, και το πιο γρήγορο χέρι πενήντα πόντους μπόνους.${hasLocal ? ' Όσοι παίζουν χωρίς κινητό, λένε την απάντηση δυνατά.' : ''} Ετοιμαστείτε… πάμε!`;
+  await say(t, 3500);
+  if (tok === flow) nextQ();
+}
+async function nextQ() {
+  const tok = ++flow;
+  H.n++;
+  if (H.n >= H.deck.length) return endGame();
+  const [c, q, o, f] = Q[H.deck[H.n]], order = shuffle([0, 1, 2, 3]);
+  H.cur = { c, q, o: order.map(i => o[i]), a: order.indexOf(0), f };
+  H.answers = {}; H.res = {}; H.local = {}; H.fast = null;
+  H.phase = 'question'; H.reading = true; H.left = H.set.time; H.qStart = performance.now();
+  renderHost(); pushHost(); sfx('whoosh');
+  const lead = H.n === H.deck.length - 1 ? 'Και η τελευταία ερώτηση!' : H.n === 0 ? 'Πρώτη ερώτηση.' : pickOne(OPEN);
+  setCap('Ο παρουσιαστής διαβάζει την ερώτηση… Μπορείτε ήδη να απαντήσετε.');
+  await say(`${lead} Ερώτηση ${H.n + 1}, ${CATS[c]}. ${q} ${H.cur.o.map((x, i) => `${LETN[i]}: ${x}.`).join(' ')}`, 300, true);
+  if (tok !== flow || H.phase !== 'question') return;
+  H.reading = false; H.deadline = performance.now() + H.set.time * 1000;
+  setCap(Object.values(H.players).some(p => p.local) ? 'Απαντήστε στα κινητά, ή πείτε την απάντηση δυνατά!' : 'Απαντήστε στα κινητά σας!');
+  updTimer(); pushHost();
+}
+async function reveal(timeUp) {
+  if (H.phase !== 'question') return;
+  const tok = ++flow;
+  H.phase = 'reveal'; H.reading = false;
+  const right = Object.entries(H.answers).filter(([, a]) => a.c === H.cur.a).sort((x, y) => x[1].ms - y[1].ms);
+  right.forEach(([id], i) => { const pts = i === 0 ? 150 : 100; H.res[id] = pts; if (H.players[id]) H.players[id].score += pts; });
+  for (const id in H.answers) if (!(id in H.res)) H.res[id] = 0;
+  H.fast = right[0]?.[0] || null;
+  renderHost(); pushHost(); sfx(right.length ? 'good' : 'bad');
+  const names = right.map(([id]) => H.players[id]?.name).filter(Boolean);
+  const hasLocal = Object.values(H.players).some(p => p.local), anyPhone = Object.values(H.players).some(p => !p.local);
+  let t = `${timeUp ? 'Τέλος χρόνου! ' : ''}Η σωστή απάντηση είναι το ${LETN[H.cur.a]}: ${H.cur.o[H.cur.a]}! `;
+  if (anyPhone) {
+    if (names.length > 1) t += `Το βρήκαν: ${names.join(', ')}. Πιο γρήγορο χέρι: ${names[0]}. `;
+    else if (names.length === 1) t += `Το βρήκε: ${names[0]}. `;
+    else if (!hasLocal) t += 'Κανείς δεν το βρήκε! ';
+  }
+  t += H.cur.f;
+  await say(t, 3000);
+  if (tok !== flow || hasLocal) return;
+  await sleep(3200);
+  if (tok === flow) afterReveal();
+}
+function afterReveal() { const k = H.n + 1; if (k < H.deck.length && k % 5 === 0) board(); else nextQ(); }
+async function board() {
+  const tok = ++flow;
+  H.phase = 'board'; renderHost(); pushHost();
+  const r = ranked();
+  let t = `Ας δούμε τη βαθμολογία μετά από ${H.n + 1} ερωτήσεις. `;
+  r.slice(0, 3).forEach((p, i) => { t += `${['Πρώτη θέση', 'Δεύτερη θέση', 'Τρίτη θέση'][i]}: ${p.name}, με ${p.score} πόντους. `; });
+  await say(t + 'Συνεχίζουμε!', 3500);
+  if (tok !== flow) return;
+  await sleep(2000);
+  if (tok === flow) nextQ();
+}
+async function endGame() {
+  const tok = ++flow;
+  H.phase = 'end'; H.left = 0; renderHost(); pushHost(); sfx('fanfare'); confetti();
+  const r = ranked(), top = r.filter(p => p.score === r[0].score);
+  let t = 'Και φτάσαμε στο τέλος της βραδιάς! ';
+  if (top.length > 1) t += `Έχουμε ισοπαλία στην κορυφή! Πρώτη θέση, με ${r[0].score} πόντους: ${top.map(p => p.name).join(' και ')}! `;
+  else {
+    if (r[2] && r[2].score === r[1].score) t += `Στη δεύτερη θέση, ισόβαθμοι: ${r.filter(p => p.score === r[1].score).map(p => p.name).join(' και ')}, με ${r[1].score} πόντους. `;
+    else {
+      if (r[2]) t += `Στην τρίτη θέση: ${r[2].name}, με ${r[2].score} πόντους. `;
+      if (r[1]) t += `Στη δεύτερη θέση: ${r[1].name}, με ${r[1].score} πόντους. `;
+    }
+    t += `Και την πρώτη θέση, με ${r[0].score} πόντους, παίρνει: ${r[0].name}! `;
+  }
+  t += 'Συγχαρητήρια σε όλους, και ευχαριστούμε που παίξατε στο Κουίζ στο Σαλόνι!';
+  if (tok === flow) await say(t, 0);
+}
+function next() { if (H.phase === 'reveal') { flow++; afterReveal(); } else if (H.phase === 'board') nextQ(); }
+function toLobby() {
+  flow++; hush();
+  H.phase = 'lobby'; H.gid = ''; H.n = -1; H.deck = []; H.cur = null;
+  for (const [id, p] of Object.entries(H.players)) { p.score = 0; if (!p.local && !p.on) delete H.players[id]; }
+  renderHost(); pushHost();
+}
+function toggleLocal(id) {
+  const p = H.players[id]; if (!p || H.phase !== 'reveal') return;
+  if (H.local[id]) { delete H.local[id]; p.score -= 100; delete H.res[id]; } else { H.local[id] = 1; p.score += 100; H.res[id] = 100; sfx('lock'); }
+  updSide(); pushHost();
+}
+$('hMain').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const s = H.set, d = b.dataset;
+  const press = attr => b.parentElement.querySelectorAll(`[${attr}]`).forEach(x => x.setAttribute('aria-pressed', x === b));
+  if (d.cat) { const k = d.cat; s.cats = s.cats.includes(k) ? s.cats.filter(x => x !== k) : [...s.cats, k]; if (!s.cats.length) s.cats = [k]; saveSet(); b.setAttribute('aria-pressed', s.cats.includes(k)); return; }
+  if (d.count) { s.count = +d.count; saveSet(); press('data-count'); return; }
+  if (d.time) { s.time = +d.time; saveSet(); press('data-time'); return; }
+  if (d.rm) { delete H.players[d.rm]; updLobbyPlayers(); pushHost(); return; }
+  if (d.loc) { toggleLocal(d.loc); return; }
+  const act = d.act;
+  if (act === 'start' || act === 'again') startGame();
+  else if (act === 'test') say('Καλησπέρα σας! Είμαι ο παρουσιαστής σας απόψε. Καλή επιτυχία σε όλους!');
+  else if (act === 'sfx') { s.sfx = !s.sfx; saveSet(); b.setAttribute('aria-pressed', s.sfx); }
+  else if (act === 'next') next();
+  else if (act === 'skip') { hush(); reveal(true); }
+  else if (act === 'lobby') toLobby();
+  else if (act === 'role') switchRole();
+});
+$('hMain').addEventListener('change', e => { if (e.target.id === 'voiceSel') { H.set.voice = e.target.value; if (H.set.voice !== 'off') H.prevVoice = H.set.voice; saveSet(); renderMc(); } });
+$('hMain').addEventListener('submit', e => {
+  e.preventDefault();
+  if (e.target.id !== 'addL') return;
+  const i = $('addName'), nm = cleanName(i.value); if (!nm) return;
+  H.players['loc' + rid()] = { name: nm, col: PCOL[Object.keys(H.players).length % PCOL.length], score: 0, local: true, on: true };
+  i.value = ''; i.focus(); updLobbyPlayers(); pushHost();
+});
+document.addEventListener('keydown', e => {
+  if (role !== 'tv' || e.target.closest('button,input,select,textarea')) return;
+  if ((e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') && (H.phase === 'reveal' || H.phase === 'board')) { e.preventDefault(); next(); }
+  if (e.key === 'f' || e.key === 'F') $('fsBtn').click();
+});
+function confetti() {
+  if (reduce) return;
+  const c = $('conf'), x = c.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1);
+  c.width = innerWidth * dpr; c.height = innerHeight * dpr;
+  const cols = ['#ff5a36', '#ffbf1f', '#17c48c', '#ff74b4', '#ffffff'];
+  const P = Array.from({ length: 170 }, () => ({ x: Math.random() * c.width, y: -Math.random() * c.height * .7, vx: (Math.random() - .5) * 2 * dpr, vy: (2 + Math.random() * 3) * dpr, s: (6 + Math.random() * 8) * dpr, r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: pickOne(cols) }));
+  const t0 = performance.now();
+  const fr = t => {
+    x.clearRect(0, 0, c.width, c.height);
+    for (const p of P) { p.x += p.vx; p.y += p.vy; p.r += p.vr; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); }
+    if (t - t0 < 7000) requestAnimationFrame(fr); else x.clearRect(0, 0, c.width, c.height);
+  };
+  requestAnimationFrame(fr);
+}
+
+/* ---------- phone ---------- */
+const urlCode = (new URLSearchParams(location.search).get('k') || '').replace(/\D/g, '').slice(0, 4);
+const ME = Object.assign({ pid: 'p' + rid(), nm: '', col: pickOne(PCOL), code: '' }, LS.get('kq-me') || {});
+if (typeof ME.pid !== 'string' || !/^p[a-z0-9]{4,19}$/.test(ME.pid)) ME.pid = 'p' + rid();
+ME.nm = cleanName(ME.nm); ME.col = cleanCol(ME.col); ME.code = urlCode || String(ME.code || '').replace(/\D/g, '').slice(0, 4);
+LS.set('kq-me', ME);
+let joined = false, myA = null, HOST = null, pKey = '', pPeer = null, pConn = null, retryT = null;
+function phoneInit() { renderPhone(true); }
+async function phoneConnect() {
+  clearTimeout(retryT);
+  if (!(await peerReady)) { net = 'none'; renderPhone(true); return; }
+  const P = PeerCls();
+  if (net !== 'ok') { net = 'wait'; renderPhone(true); }
+  if (!pPeer || pPeer.destroyed) {
+    const p = new P({ debug: 0 }); pPeer = p;
+    p.on('open', () => dial());
+    p.on('disconnected', () => { setTimeout(() => { try { if (!p.destroyed) p.reconnect(); } catch (e) {} }, 1500); });
+    p.on('error', err => {
+      if (p !== pPeer) return;
+      if (err && err.type === 'peer-unavailable') { net = 'notfound'; HOST = null; renderPhone(true); retry(4000); }
+      else if (err && ['network', 'server-error', 'socket-error', 'socket-closed', 'browser-incompatible'].includes(err.type)) { if (net !== 'ok') { net = 'wait'; renderPhone(true); } retry(3000); }
+    });
+  } else if (pPeer.open) dial();
+  else if (pPeer.disconnected) { try { pPeer.reconnect(); } catch (e) { pPeer = null; retry(1000); } }
+}
+function dial() {
+  if (!pPeer || !pPeer.open || !joined) return;
+  try { pConn?.close(); } catch (e) {}
+  const c = pPeer.connect(PREFIX + ME.code, { serialization: 'json', reliable: true });
+  pConn = c;
+  c.on('open', () => { if (pConn !== c) return; net = 'ok'; c.send({ t: 'hello', pid: ME.pid, nm: ME.nm, col: ME.col, a: myA }); renderPhone(true); });
+  c.on('data', d => { if (pConn !== c || !d || d.t !== 'state' || !d.g || typeof d.g !== 'object') return; HOST = d.g; renderPhone(); });
+  c.on('close', () => { if (pConn !== c) return; pConn = null; net = 'wait'; HOST = null; renderPhone(true); retry(2000); });
+  c.on('error', () => { if (pConn !== c) return; retry(3000); });
+  setTimeout(() => { if (pConn === c && !c.open) retry(10); }, 9000);
+}
+function retry(ms) { clearTimeout(retryT); retryT = setTimeout(() => { if (role === 'phone' && joined && !(pConn && pConn.open)) phoneConnect(); }, ms); }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && role === 'phone' && joined && !(pConn && pConn.open)) phoneConnect(); });
+function meRank(g) {
+  const sc = g.sc && typeof g.sc === 'object' ? g.sc : {}, mine = +sc[ME.pid] || 0, all = Object.values(sc).map(Number);
+  return { score: mine, rank: 1 + all.filter(s => s > mine).length, of: Math.max(1, all.length) };
+}
+function msg(h, p, extra = '') { return `<div class="ps"><div class="marks">${marks()}</div><h2 class="disp">${h}</h2><p>${p}</p>${extra}</div>`; }
+function renderPhone(force) {
+  const g = HOST, answered = !!(g && myA && myA.g === g.gid && myA.n === g.n);
+  $('pAv').innerHTML = joined ? av({ name: ME.nm, col: ME.col }) : '';
+  $('pName').textContent = joined ? ME.nm : 'Κουίζ στο Σαλόνι';
+  $('pScore').textContent = joined && g && g.sc && ME.pid in g.sc ? `${+g.sc[ME.pid] || 0} πόντοι` : '';
+  const cd = $('pCd'); if (cd && g) cd.textContent = g.rd ? 'Ακούστε…' : String(+g.left || 0);
+  const key = JSON.stringify([net, joined, g && [g.gid, g.ph, g.n, g.ca, g.res && g.res[ME.pid], g.win, g.sc && g.sc[ME.pid], g.q], answered]);
+  if (!force && key === pKey) return;
+  pKey = key;
+  $('pMain').innerHTML = phoneHTML(g, answered);
+}
+function phoneHTML(g, answered) {
+  if (!joined) return `<form class="ps" id="joinF"><div class="marks">${marks()}</div><h2 class="disp">Πώς σε λένε;</h2><div class="pform">
+    <input id="nmIn" maxlength="16" value="${esc(ME.nm)}" placeholder="Το όνομά σου" autocomplete="off" aria-label="Όνομα">
+    <div class="sw">${PCOL.map(c => `<button type="button" data-col="${c}" style="--pc:${c}" aria-label="Χρώμα" aria-pressed="${c === ME.col}"></button>`).join('')}</div>
+    <label for="cdIn">Κωδικός παιχνιδιού (φαίνεται στην τηλεόραση)</label><input id="cdIn" inputmode="numeric" pattern="[0-9]*" maxlength="4" value="${esc(ME.code)}" placeholder="0000" autocomplete="off">
+    <button class="go disp">Μπαίνω!</button><p class="err" id="nmErr"></p></div><button type="button" class="link" data-act="role">Αυτή η συσκευή είναι η τηλεόραση;</button></form>`;
+  const back = '<button class="link" data-act="rename">Αλλαγή ονόματος ή κωδικού</button>';
+  if (net === 'none') return msg('Δεν μπορώ να συνδεθώ', 'Δεν φόρτωσε η σύνδεση. Έλεγξε ότι έχεις internet και ανανέωσε τη σελίδα. Μέχρι τότε, πες την απάντηση δυνατά!', back);
+  if (net === 'notfound') return msg('Δεν βρέθηκε το παιχνίδι', `Δεν υπάρχει ανοιχτό παιχνίδι με κωδικό ${esc(ME.code)}. Έλεγξε τον κωδικό στην τηλεόραση. Ξαναδοκιμάζω μόνο μου…`, back);
+  if (net !== 'ok' || !g) return msg('Σύνδεση…', 'Συνδέομαι με την τηλεόραση.', back);
+  const me = meRank(g), o = Array.isArray(g.o) ? g.o : [], line = `Θέση ${me.rank} από ${me.of}, με ${me.score} πόντους`;
+  const ca = Number.isInteger(g.ca) && g.ca >= 0 && g.ca < 4 ? g.ca : null;
+  const correct = ca !== null ? `${LET[ca]}: ${esc(o[ca])}` : '';
+  switch (g.ph) {
+    case 'lobby': return `<div class="ps">${av({ name: ME.nm, col: ME.col })}<h2 class="disp">Είσαι μέσα!</h2><p>Κοίτα την τηλεόραση. Το παιχνίδι ξεκινάει σε λίγο.</p>${back}</div>`;
+    case 'intro': return msg('Ετοιμάσου!', 'Ο παρουσιαστής καλωσορίζει τους παίκτες.');
+    case 'question':
+      if (answered) return `<div class="res k${myA.c}"><span class="shp">${SH[myA.c]}</span><h2 class="disp">Κλείδωσε!</h2><p>${LET[myA.c]}: ${esc(o[myA.c])}</p><p>Περίμενε το αποτέλεσμα στην τηλεόραση.</p></div>`;
+      return `<div class="pq"><div class="pqh"><span>Ερώτηση ${(+g.n || 0) + 1} από ${+g.tot || 0}</span><b id="pCd">${g.rd ? 'Ακούστε…' : (+g.left || 0)}</b></div><div class="pgrid">${[0, 1, 2, 3].map(i => `<button class="plate k${i}" data-ans="${i}"><span class="shp">${SH[i]}</span><span class="lt">${LET[i]}</span><span class="pt">${esc(o[i])}</span></button>`).join('')}</div></div>`;
+    case 'reveal': {
+      if (!answered) return `<div class="res kx"><h2 class="disp">Δεν πρόλαβες!</h2><p>Σωστό ήταν το ${correct}</p><p>${line}</p></div>`;
+      if (myA.c === ca) return `<div class="res k2"><h2 class="disp">Σωστό!</h2><p class="disp pts">+${+(g.res && g.res[ME.pid]) || 100}</p><p>${line}</p></div>`;
+      return `<div class="res k0"><h2 class="disp">Λάθος!</h2><p>Σωστό ήταν το ${correct}</p><p>${line}</p></div>`;
+    }
+    case 'board': return `<div class="ps"><h2 class="disp">Θέση ${me.rank}</h2><p>από ${me.of} παίκτες, με ${me.score} πόντους. Η βαθμολογία είναι στην τηλεόραση.</p></div>`;
+    case 'end': return `<div class="res ${me.rank === 1 ? 'k1' : 'kx'}"><h2 class="disp">${me.rank === 1 ? 'Κέρδισες!' : `Θέση ${me.rank}`}</h2><p>Πρώτη θέση: ${esc(g.win)}</p><p>${line}</p></div>`;
+  }
+  return msg('Περιμένουμε…', 'Κοίτα την τηλεόραση.');
+}
+function answer(c) {
+  const g = HOST; if (!g || g.ph !== 'question') return;
+  if (myA && myA.g === g.gid && myA.n === g.n) return;
+  myA = { g: g.gid, n: g.n, c };
+  try { if (pConn && pConn.open) pConn.send({ t: 'ans', g: myA.g, n: myA.n, c }); } catch (e) {}
+  try { navigator.vibrate?.(40); } catch (e) {}
+  renderPhone(true);
+}
+$('pMain').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.ans != null) answer(+b.dataset.ans);
+  else if (b.dataset.col) { ME.col = cleanCol(b.dataset.col); b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); }
+  else if (b.dataset.act === 'rename') { joined = false; try { pConn?.close(); } catch (e) {} pConn = null; HOST = null; renderPhone(true); }
+  else if (b.dataset.act === 'role') switchRole();
+});
+$('pMain').addEventListener('submit', e => {
+  e.preventDefault();
+  const nm = cleanName($('nmIn').value), cd = $('cdIn').value.replace(/\D/g, '');
+  if (!nm) { $('nmErr').textContent = 'Γράψε ένα όνομα.'; return; }
+  if (cd.length !== 4) { $('nmErr').textContent = 'Ο κωδικός έχει 4 ψηφία και φαίνεται στην τηλεόραση.'; return; }
+  ME.nm = nm; ME.code = cd; LS.set('kq-me', ME); joined = true; keepAwake();
+  phoneConnect(); renderPhone(true);
+});
+
+/* ---------- boot ---------- */
+const saved = LS.get('kq-role');
+setRole(urlCode ? 'phone' : (saved === 'tv' || saved === 'phone') ? saved : null);
+}
+</script>
+</body>
+</html>
