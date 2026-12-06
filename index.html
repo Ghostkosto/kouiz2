@@ -110,6 +110,16 @@ section{height:100%}
 .chip{border:1px solid var(--line);background:transparent;border-radius:99px;padding:8px 16px;font-size:21px;font-weight:600}
 .chip[aria-pressed=true]{background:var(--sun);color:var(--dark);border-color:var(--sun)}
 .zv{font-size:26px;min-width:80px;text-align:center}
+.sum{font-size:25px;color:#fff;margin:0;font-weight:600}
+.setv{height:100%;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.setcol{display:grid;gap:22px;align-content:start;min-height:0}
+.sblk{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:24px 30px}
+.sblk h3{margin:0 0 16px;font-size:32px}
+#stage .setv .chip{font-size:28px;padding:12px 24px}
+#stage .setv .btn{font-size:28px;padding:14px 26px}
+#stage .setv select{font-size:26px;padding:14px 16px}
+#stage .setv .zv{font-size:34px;min-width:110px}
+.setv .note{font-size:22px;margin:14px 0 0}
 .qwrap{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:32px}
 .qmain{display:grid;grid-template-rows:auto minmax(0,1fr);gap:26px;min-height:0}
 .qcard{background:#fff;color:var(--dark);border-radius:32px;padding:44px 250px 44px 52px;position:relative;box-shadow:0 10px 0 var(--deep);min-height:320px;display:grid;align-content:center}
@@ -655,7 +665,8 @@ function renderHost() {
   const m = $('hMeta'), main = $('hMain');
   const pills = { lobby: [], intro: ['Ξεκινάμε'], question: [`Ερώτηση ${H.n + 1} από ${H.deck.length}`, CATS[H.cur?.c] || ''], reveal: [`Ερώτηση ${H.n + 1} από ${H.deck.length}`, CATS[H.cur?.c] || ''], board: [`Μετά από ${H.n + 1} ερωτήσεις`], end: ['Τέλος παιχνιδιού'] }[H.phase] || [];
   m.innerHTML = pills.map(t => `<span class="pill">${esc(t)}</span>`).join('');
-  if (H.phase === 'lobby') { main.innerHTML = lobbyHTML(); updJoin(); updLobbyPlayers(); updVoiceUI(); setCap('Μόλις μπουν όλοι οι παίκτες, πατήστε «Ξεκινάμε!»'); }
+  if (H.phase === 'lobby' && H.showSet) { main.innerHTML = settingsHTML(); updVoiceUI(); setCap('Διαλέξτε ρυθμίσεις και πατήστε «Έτοιμο».'); }
+  else if (H.phase === 'lobby') { main.innerHTML = lobbyHTML(); updJoin(); updLobbyPlayers(); updVoiceUI(); updSum(); setCap('Μόλις μπουν όλοι οι παίκτες, πατήστε «Ξεκινάμε!»'); }
   else if (H.phase === 'intro') main.innerHTML = `<div class="intro"><div class="marks">${marks()}</div><h1 class="disp big">Κουίζ στο Σαλόνι</h1><p class="disp rdy">Ετοιμαστείτε!</p><div class="plist" style="justify-content:center">${ranked().map(p => `<span class="pc">${av(p)}${esc(p.name)}</span>`).join('')}</div></div>`;
   else if (H.phase === 'question' || H.phase === 'reveal') { main.innerHTML = qHTML(); updTimer(); updSide(); }
   else if (H.phase === 'board') main.innerHTML = boardHTML();
@@ -670,14 +681,25 @@ function lobbyHTML() {
   <p class="vw" id="vwarn" hidden></p></div>
   <div class="lobR"><div class="lobS"><div class="card"><h3>Παίκτες <span id="pcount"></span></h3><div class="plist" id="lobP"></div>
   <form class="addl" id="addL"><input id="addName" maxlength="16" placeholder="Παίκτης χωρίς κινητό" autocomplete="off"><button class="btn">Προσθήκη</button></form><p class="note" id="roomNote"></p></div>
-  <div class="card set"><div class="row"><span>Μέγεθος εικόνας: αν η τηλεόραση κόβει τις άκρες, μικρύνετε</span><button class="btn" data-act="zout" aria-label="Μικρότερη εικόνα">−</button><b class="zv" id="zoomV">${Math.round(zoom * 100)}%</b><button class="btn" data-act="zin" aria-label="Μεγαλύτερη εικόνα">+</button></div>
-  <div class="row"><span>Φωνή αυτής της οθόνης</span><select id="voiceSel" aria-label="Φωνή παρουσιαστή"></select><button class="btn" data-act="test">Δοκιμή</button><button class="chip" data-act="sfx" aria-pressed="${s.sfx}">Ήχοι εφέ</button></div>
-  <p class="note" id="voiceNote" style="margin:0"></p>
-  <div class="two"><div class="row"><span>Ερωτήσεις</span>${[10, 15, 20].map(n => `<button class="chip" data-count="${n}" aria-pressed="${s.count === n}">${n}</button>`).join('')}</div>
-  <div class="row"><span>Χρόνος ανά ερώτηση</span>${[15, 20, 30].map(n => `<button class="chip" data-time="${n}" aria-pressed="${s.time === n}">${n}″</button>`).join('')}</div></div>
-  <div class="row"><span>Κατηγορίες</span>${Object.entries(CATS).map(([k, v]) => `<button class="chip" data-cat="${k}" aria-pressed="${s.cats.includes(k)}">${esc(v)}</button>`).join('')}</div></div></div>
+  <div class="card"><h3>Ρυθμίσεις</h3><p class="sum" id="setSum"></p><button class="btn" data-act="settings" style="margin-top:16px">Αλλαγή ρυθμίσεων</button></div></div>
   <button class="go disp" id="goBtn" data-act="start">Ξεκινάμε!</button>
   <button class="link" data-act="role">Αυτή η οθόνη δεν είναι η τηλεόραση;</button></div></div>`;
+}
+function settingsHTML() {
+  const s = H.set;
+  return `<div class="setv"><div class="setcol">
+  <div class="sblk"><h3>Ερωτήσεις</h3><div class="row">${[10, 15, 20].map(n => `<button class="chip" data-count="${n}" aria-pressed="${s.count === n}">${n}</button>`).join('')}</div></div>
+  <div class="sblk"><h3>Χρόνος ανά ερώτηση</h3><div class="row">${[15, 20, 30].map(n => `<button class="chip" data-time="${n}" aria-pressed="${s.time === n}">${n} δευτ.</button>`).join('')}</div></div>
+  <div class="sblk"><h3>Μέγεθος εικόνας</h3><div class="row"><button class="btn" data-act="zout" aria-label="Μικρότερη εικόνα">−</button><b class="zv" id="zoomV">${Math.round(zoom * 100)}%</b><button class="btn" data-act="zin" aria-label="Μεγαλύτερη εικόνα">+</button></div><p class="note">Αν η τηλεόραση κόβει τις άκρες, μικρύνετε μέχρι να φαίνεται όλο το πλαίσιο.</p></div>
+  </div><div class="setcol">
+  <div class="sblk"><h3>Κατηγορίες</h3><div class="row">${Object.entries(CATS).map(([k, v]) => `<button class="chip" data-cat="${k}" aria-pressed="${s.cats.includes(k)}">${esc(v)}</button>`).join('')}</div></div>
+  <div class="sblk"><h3>Φωνή αυτής της οθόνης</h3><div class="row"><select id="voiceSel" aria-label="Φωνή παρουσιαστή"></select><button class="btn" data-act="test">Δοκιμή</button><button class="chip" data-act="sfx" aria-pressed="${s.sfx}">Ήχοι εφέ</button></div><p class="note" id="voiceNote"></p></div>
+  <button class="go disp" data-act="setdone">Έτοιμο</button></div></div>`;
+}
+function updSum() {
+  const el = $('setSum'); if (!el) return;
+  const n = H.set.cats.length, all = Object.keys(CATS).length;
+  el.textContent = `${H.set.count} ερωτήσεις, ${H.set.time} δευτερόλεπτα η καθεμία, ${n === all ? 'όλες οι κατηγορίες' : n === 1 ? '1 κατηγορία' : n + ' κατηγορίες'}.`;
 }
 async function updJoin() {
   const qr = $('qr'), jt = $('jtx'); if (!qr) return;
@@ -861,7 +883,9 @@ $('hMain').addEventListener('click', e => {
   if (d.rm) { delete H.players[d.rm]; updLobbyPlayers(); pushHost(); return; }
   if (d.loc) { toggleLocal(d.loc); return; }
   const act = d.act;
-  if (act === 'start' || act === 'again') startGame();
+  if (act === 'settings') { H.showSet = true; renderHost(); return; }
+  if (act === 'setdone') { H.showSet = false; renderHost(); return; }
+  if (act === 'start' || act === 'again') { H.showSet = false; startGame(); }
   else if (act === 'test') say('Καλησπέρα σας! Είμαι ο παρουσιαστής σας απόψε. Καλή επιτυχία σε όλους!');
   else if (act === 'sfx') { s.sfx = !s.sfx; saveSet(); b.setAttribute('aria-pressed', s.sfx); }
   else if (act === 'zin') setZoom(zoom + .05);
