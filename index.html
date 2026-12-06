@@ -18,12 +18,12 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 .disp{font-family:"Fira Sans Extra Condensed","Arial Narrow",Impact,sans-serif;font-weight:900;line-height:1.02;letter-spacing:-.01em}
 .rays{position:fixed;left:50%;top:42%;width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;background:repeating-conic-gradient(var(--st) 0deg 6deg,var(--st2) 6deg 12deg);animation:spin 180s linear infinite;z-index:-2;will-change:transform}
-.vign{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 80% 70% at 50% 42%,rgba(10,24,114,0) 35%,rgba(7,15,80,.78) 100%)}
+.vign{position:fixed;top:0;left:0;right:0;bottom:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 80% 70% at 50% 42%,rgba(10,24,114,0) 35%,rgba(7,15,80,.78) 100%)}
 body.play .rays,body.ph .rays{animation:none;opacity:.6}
 @keyframes spin{to{transform:rotate(360deg)}}
 section{height:100%}
 .marks{display:flex;gap:10px}
-.mk{width:clamp(34px,3.6vw,56px);aspect-ratio:1;border-radius:12px;display:grid;place-items:center;background:var(--k);box-shadow:0 4px 0 rgba(0,0,0,.25);flex:none}
+.mk{width:clamp(34px,3.6vw,56px);height:clamp(34px,3.6vw,56px);border-radius:12px;display:grid;place-items:center;background:var(--k);box-shadow:0 4px 0 rgba(0,0,0,.25);flex:none}
 .mk svg,.shp svg{width:60%;fill:var(--dark)}
 .k0{--k:var(--a)}.k1{--k:var(--b)}.k2{--k:var(--c)}.k3{--k:var(--d)}.kx{--k:#e3e7ff}
 .big{font-size:clamp(52px,8vw,150px);color:var(--sun);margin:0;text-shadow:0 6px 0 var(--deep)}
@@ -34,128 +34,146 @@ section{height:100%}
 .go:active:not(:disabled),.role:active{transform:translateY(4px);box-shadow:0 3px 0 #b37f00}
 .link{background:none;border:0;color:var(--soft);text-decoration:underline;padding:4px 0;font-size:14px;justify-self:center}
 .av{width:34px;height:34px;border-radius:50%;background:var(--pc);color:var(--dark);display:grid;place-items:center;font-weight:800;flex:none}
+/* role picker */
 #pick{display:grid;place-content:center;justify-items:center;gap:clamp(16px,3vh,30px);padding:32px var(--gr) 32px var(--gl);text-align:center;overflow:auto}
-.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;width:min(100%,760px)}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;width:min(100%,1000px)}
 .role{background:#fff;color:var(--dark);border:0;border-radius:22px;padding:22px 20px;display:grid;gap:6px;justify-items:center;box-shadow:0 8px 0 var(--deep);transition:transform .12s}
 .role:hover,.role:focus-visible{transform:translateY(-3px)}
 .role svg{width:84px;height:60px}
 .role b{font-size:22px}
 .role span{color:#47507e;font-size:15px}
-#host{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
-.bar{display:flex;align-items:center;gap:12px;padding:12px var(--gr) 10px var(--gl);flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:6px;font-size:clamp(20px,1.7vw,30px);color:var(--sun)}
-.brand .mk{width:16px;border-radius:4px;box-shadow:none}
-.meta{display:flex;gap:8px;flex-wrap:wrap;margin-right:auto}
-.pill{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-weight:600;font-size:clamp(14px,1.1vw,19px);white-space:nowrap}
-.mc{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:5px 6px 5px 14px;font-size:15px;font-weight:600}
-.eq{display:flex;gap:3px;align-items:flex-end;height:18px}
-.eq i{width:4px;height:5px;background:var(--sun);border-radius:2px}
+/* TV: a fixed 1920x1080 stage, scaled to fit any screen */
+#host{position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px;transform:scale(var(--s,1));transform-origin:50% 50%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#stage .mk{width:72px;height:72px;border-radius:16px;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+#stage .big{font-size:132px;text-shadow:0 8px 0 var(--deep)}
+#stage .sub{font-size:30px;max-width:none}
+#stage .av{width:44px;height:44px;font-size:22px}
+#stage .btn{font-size:22px;padding:12px 20px;border-radius:14px}
+#stage .go{font-size:54px;padding:18px;border-radius:22px;box-shadow:0 9px 0 #b37f00}
+#stage .link{font-size:20px}
+.bar{display:flex;align-items:center;gap:18px;padding:26px 56px 16px}
+.brand{display:flex;align-items:center;gap:12px;font-size:40px;color:var(--sun);white-space:nowrap}
+#stage .brand .mk{width:24px;height:24px;border-radius:6px;box-shadow:none}
+.brand .marks{gap:4px}
+.meta{display:flex;gap:12px;margin-right:auto}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:8px 22px;font-weight:600;font-size:26px;white-space:nowrap}
+.mc{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:8px 8px 8px 22px;font-size:22px;font-weight:600;white-space:nowrap}
+.eq{display:flex;gap:4px;align-items:flex-end;height:26px}
+.eq i{width:6px;height:7px;background:var(--sun);border-radius:3px}
 .mc.on .eq i{animation:eq .45s ease-in-out infinite alternate}
-.mc.on .eq i:nth-child(2){animation-delay:-.2s}
-.mc.on .eq i:nth-child(3){animation-delay:-.35s}
-.mc.on .eq i:nth-child(4){animation-delay:-.1s}
-@keyframes eq{to{height:18px}}
-.mc button,.fs{border:0;background:#fff;color:var(--dark);border-radius:99px;padding:5px 12px;font-weight:700;font-size:14px}
-.fs{background:var(--panel);color:#fff;border:1px solid var(--line);padding:7px 14px}
-.conn{font-size:14px;color:var(--soft);display:flex;align-items:center;gap:6px;white-space:nowrap;font-weight:600}
-.conn::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--dot,#8892c8)}
-.cap{min-height:clamp(54px,7.5vh,90px);display:grid;place-items:center;padding:8px var(--gr) max(10px,env(safe-area-inset-bottom,0px)) var(--gl);background:rgba(5,12,70,.78)}
-.cap p{margin:0;font-size:clamp(16px,1.45vw,26px);text-align:center;max-width:75ch;font-weight:600}
-.hmain{padding:4px var(--gr) 14px var(--gl);min-height:0}
-.lobby{height:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,3vw,56px)}
-.lobL{display:grid;gap:16px;align-self:center}
-.lobL .big{font-size:clamp(48px,min(7vw,12vh),132px)}
-.join{display:flex;gap:clamp(16px,2vw,32px);align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(14px,1.5vw,24px)}
-.qr{width:clamp(140px,min(15vw,30vh),270px);aspect-ratio:1;background:#fff;border-radius:16px;padding:10px;flex:none;display:grid;place-items:center;color:var(--dark);font-size:13px;text-align:center}
+.eq i:nth-child(2){animation-delay:-.2s!important}
+.eq i:nth-child(3){animation-delay:-.35s!important}
+.eq i:nth-child(4){animation-delay:-.1s!important}
+.eq i:nth-child(5){animation-delay:-.27s!important}
+@keyframes eq{to{height:26px}}
+.mc button,.fs{border:0;background:#fff;color:var(--dark);border-radius:99px;padding:8px 18px;font-weight:700;font-size:20px;white-space:nowrap}
+.fs{background:var(--panel);color:#fff;border:1px solid var(--line);padding:10px 20px}
+.conn{font-size:22px;color:var(--soft);display:flex;align-items:center;gap:8px;white-space:nowrap;font-weight:600}
+.conn::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--dot,#8892c8)}
+.cap{min-height:120px;display:grid;place-items:center;padding:14px 56px 18px;background:rgba(5,12,70,.8)}
+.cap p{margin:0;font-size:34px;line-height:1.3;text-align:center;max-width:1640px;font-weight:600}
+.hmain{padding:8px 56px 26px;min-height:0}
+.lobby{height:100%;display:grid;grid-template-columns:1060px minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:56px}
+.lobL{display:grid;gap:22px;align-self:center;align-content:center;min-height:0;max-height:100%}
+.join{display:flex;gap:40px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:30px;padding:26px}
+.qr{width:280px;height:280px;background:#fff;border-radius:20px;padding:14px;flex:none;display:grid;place-items:center;color:var(--dark);font-size:22px;text-align:center}
 .qr svg{width:100%;height:100%;display:block}
-.jtx{display:grid;gap:4px}
-.jtx p{margin:0;font-size:clamp(15px,1.3vw,22px);color:var(--soft)}
+.jtx{display:grid;gap:6px}
+.jtx p{margin:0;font-size:30px;color:var(--soft)}
 .jtx .url{color:#fff;font-weight:800;overflow-wrap:anywhere}
 .jtx .warn{color:#ffd9cf}
-.jtx .code{font-size:clamp(56px,6.5vw,124px);color:var(--sun);letter-spacing:.08em;margin:2px 0 0}
-.lobR{display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:10px;min-height:0;height:100%}
-.lobS{overflow:auto;display:grid;gap:12px;align-content:start;padding:2px}
+.jtx .code{font-size:140px;color:var(--sun);letter-spacing:.08em;margin:2px 0 0}
+.vw{margin:0;font-size:25px;line-height:1.35;font-weight:600;border-radius:20px;padding:16px 22px;background:var(--panel);border:1px solid var(--line)}
+.vw.bad{background:#fff3d6;color:var(--dark);border-color:var(--sun)}
+.vw.ok{color:#c8ffe9}
+.lobR{display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:14px;min-height:0;height:100%}
+.lobS{overflow:auto;display:grid;gap:16px;align-content:start;padding:2px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,1.5vw,24px)}
+#stage .card{border-radius:28px;padding:24px 26px}
 .card h3{margin:0 0 10px;font-size:clamp(17px,1.3vw,22px)}
-.plist{display:flex;flex-wrap:wrap;gap:10px;min-height:40px;align-content:flex-start}
-.pc{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.09);border-radius:99px;padding:3px 10px 3px 3px;font-weight:600}
-.pc .av{width:28px;height:28px}
+#stage .card h3{font-size:30px;margin-bottom:14px}
+.plist{display:flex;flex-wrap:wrap;gap:12px;min-height:52px;align-content:flex-start}
+.pc{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.09);border-radius:99px;padding:4px 16px 4px 4px;font-weight:600;font-size:24px}
 .pc.new{animation:pop .4s}
-.pc small{color:var(--soft);font-weight:400}
-.pc button{border:0;background:none;color:var(--soft);font-size:20px;line-height:1;padding:0 2px}
+.pc small{color:var(--soft);font-weight:400;font-size:18px}
+.pc button{border:0;background:none;color:var(--soft);font-size:28px;line-height:1;padding:0 2px}
 @keyframes pop{from{transform:scale(.5);opacity:0}}
-.empty{color:var(--soft);margin:0}
-.addl{display:flex;gap:8px;margin-top:12px}
-.addl input,select{flex:1;background:#fff;color:var(--dark);border:0;border-radius:12px;padding:10px 12px;font-size:16px}
-.note{font-size:14px;color:var(--soft);margin:10px 0 0}
-.set{display:grid;gap:14px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.row>span{width:100%;font-size:14px;color:var(--soft)}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
-.chip{border:1px solid var(--line);background:transparent;border-radius:99px;padding:6px 12px;font-size:14px;font-weight:600}
+.empty{color:var(--soft);margin:0;font-size:22px}
+.addl{display:flex;gap:10px;margin-top:16px}
+#stage .addl input,#stage select{flex:1;background:#fff;color:var(--dark);border:0;border-radius:14px;padding:12px 14px;font-size:22px}
+.note{font-size:19px;color:var(--soft);margin:12px 0 0}
+.set{display:grid;gap:18px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row>span{width:100%;font-size:19px;color:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:99px;padding:8px 16px;font-size:21px;font-weight:600}
 .chip[aria-pressed=true]{background:var(--sun);color:var(--dark);border-color:var(--sun)}
-.qwrap{height:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(230px,21vw,380px);gap:clamp(14px,1.6vw,28px)}
-.qmain{display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(12px,1.8vh,22px);min-height:0}
-.qcard{background:#fff;color:var(--dark);border-radius:26px;padding:clamp(18px,2.2vw,40px);padding-right:clamp(120px,11vw,190px);position:relative;box-shadow:0 8px 0 var(--deep);min-height:clamp(150px,27vh,310px);display:grid;align-content:center}
-.qtext{font-size:clamp(30px,3.6vw,72px);margin:0}
-.ring{position:absolute;right:clamp(16px,1.6vw,32px);top:50%;transform:translateY(-50%);width:clamp(90px,8.4vw,150px);aspect-ratio:1;transition:opacity .3s}
+.zv{font-size:26px;min-width:80px;text-align:center}
+.qwrap{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:32px}
+.qmain{display:grid;grid-template-rows:auto minmax(0,1fr);gap:26px;min-height:0}
+.qcard{background:#fff;color:var(--dark);border-radius:32px;padding:44px 250px 44px 52px;position:relative;box-shadow:0 10px 0 var(--deep);min-height:320px;display:grid;align-content:center}
+.qtext{font-size:76px;margin:0}
+.ring{position:absolute;right:40px;top:50%;margin-top:-85px;width:170px;height:170px;transition:opacity .3s}
 .ring.wait{opacity:.35}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:10}
 .ring .bg{stroke:#e4e8fb}
 .ring .fg{stroke:var(--st);stroke-linecap:round;transition:stroke-dashoffset .3s linear}
 .ring.hot .fg{stroke:var(--a)}
-.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(36px,3.4vw,64px)}
-.plates{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:clamp(10px,1.2vw,20px);min-height:0}
-.plate{background:var(--k);color:var(--dark);border:0;border-radius:20px;display:flex;align-items:center;gap:clamp(10px,1.1vw,20px);padding:clamp(12px,1.4vw,26px);box-shadow:0 7px 0 rgba(0,0,0,.28);position:relative;transition:opacity .4s,transform .4s,box-shadow .4s;min-height:0;text-align:left}
-.shp{width:clamp(42px,4vw,76px);aspect-ratio:1;flex:none;display:grid;place-items:center;background:rgba(255,255,255,.38);border-radius:14px}
-.lt{font-family:"Fira Sans Extra Condensed",sans-serif;font-weight:900;font-size:clamp(24px,2.3vw,44px);opacity:.5}
-.pt{font-size:clamp(20px,2.2vw,44px);font-weight:800;line-height:1.12}
-.cnt{position:absolute;top:10px;right:12px;background:var(--dark);color:#fff;border-radius:99px;min-width:38px;padding:3px 10px;text-align:center;font-weight:800;font-size:clamp(15px,1.3vw,22px)}
+.ring b{position:absolute;top:0;left:0;right:0;bottom:0;display:grid;place-items:center;font-size:76px}
+.plates{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:24px;min-height:0}
+.plate{background:var(--k);color:var(--dark);border:0;border-radius:26px;display:flex;align-items:center;gap:24px;padding:26px;box-shadow:0 9px 0 rgba(0,0,0,.28);position:relative;transition:opacity .4s,transform .4s,box-shadow .4s;min-height:0;text-align:left}
+.shp{width:92px;height:92px;flex:none;display:grid;place-items:center;background:rgba(255,255,255,.38);border-radius:18px}
+.lt{font-family:"Fira Sans Extra Condensed",sans-serif;font-weight:900;font-size:56px;opacity:.5}
+.pt{font-size:50px;font-weight:800;line-height:1.12}
+.cnt{position:absolute;top:14px;right:16px;background:var(--dark);color:#fff;border-radius:99px;min-width:52px;padding:4px 14px;text-align:center;font-weight:800;font-size:28px}
 .plates.rv .plate.no{background:rgba(255,255,255,.1);color:rgba(255,255,255,.55);box-shadow:none;transform:scale(.97)}
 .plates.rv .plate.no .shp{background:rgba(255,255,255,.1)}
 .plates.rv .plate.no .shp svg{fill:rgba(255,255,255,.45)}
-.plates.rv .plate.yes{box-shadow:0 0 0 6px #fff,0 12px 0 rgba(0,0,0,.3);transform:scale(1.02)}
-.side{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;min-height:0}
-.side h3{margin:0;font-size:clamp(16px,1.2vw,21px);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.side h3 span{color:var(--sun);font-size:.85em;white-space:nowrap}
-.sl{overflow:auto;display:grid;align-content:start;gap:6px;margin:0;padding:0;list-style:none}
-.sp{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:6px 10px 6px 6px;border-radius:14px;background:rgba(255,255,255,.07);font-weight:600;font-size:clamp(15px,1.1vw,20px);border:2px solid transparent;text-align:left;width:100%;color:#fff;transition:background .3s}
+.plates.rv .plate.yes{box-shadow:0 0 0 8px #fff,0 14px 0 rgba(0,0,0,.3);transform:scale(1.02)}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:22px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;min-height:0}
+.side h3{margin:0;font-size:28px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.side h3 span{color:var(--sun);font-size:22px;white-space:nowrap;align-self:center}
+.sl{overflow:auto;display:grid;align-content:start;gap:8px;margin:0;padding:0;list-style:none}
+.sp{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:8px 14px 8px 8px;border-radius:18px;background:rgba(255,255,255,.07);font-weight:600;font-size:26px;border:3px solid transparent;text-align:left;width:100%;color:#fff;transition:background .3s}
 .sp .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sp .sc{font-variant-numeric:tabular-nums;color:var(--soft)}
 .sp.done{background:rgba(255,191,31,.24)}
 .sp.off{opacity:.45}
-.tag{font-size:13px;font-weight:800;background:var(--sun);color:var(--dark);border-radius:99px;padding:2px 9px;white-space:nowrap}
+.tag{font-size:19px;font-weight:800;background:var(--sun);color:var(--dark);border-radius:99px;padding:3px 12px;white-space:nowrap}
 .tag.z{background:rgba(255,255,255,.18);color:#fff}
-.tog{border:2px dashed rgba(255,255,255,.4)}
+.tog{border:3px dashed rgba(255,255,255,.4)}
 .tog.on{border-style:solid;border-color:var(--c);background:rgba(23,196,140,.28)}
-.next{width:100%;border:0;border-radius:14px;padding:13px;font-size:clamp(18px,1.5vw,26px);font-weight:800;background:var(--sun);color:var(--dark)}
-.next.ghost{background:rgba(255,255,255,.12);color:#fff;font-size:16px;padding:10px}
-.hint{font-size:13px;color:var(--soft);margin:8px 0 0}
-.intro{height:100%;display:grid;place-content:center;justify-items:center;gap:22px;text-align:center}
-.rdy{font-size:clamp(34px,4vw,72px);margin:0}
-.board{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:16px;width:min(100%,1150px);margin:0 auto}
-.board h2,.end h2{font-size:clamp(42px,5.4vw,110px);color:var(--sun);margin:0;text-shadow:0 5px 0 var(--deep)}
-.lb{list-style:none;margin:0;padding:0;display:grid;gap:12px;align-content:start;overflow:auto}
-.lb li{display:grid;grid-template-columns:1.6em auto minmax(0,1fr) auto;align-items:center;gap:14px;font-size:clamp(18px,1.7vw,32px);font-weight:700}
-.lb .rk{color:var(--sun);text-align:right;font-size:1.4em}
-.lb .av{width:clamp(36px,3vw,54px);height:clamp(36px,3vw,54px)}
-.barw{height:clamp(12px,1.4vh,20px);background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin-top:6px}
+.next{width:100%;border:0;border-radius:18px;padding:18px;font-size:34px;font-weight:800;background:var(--sun);color:var(--dark)}
+.next.ghost{background:rgba(255,255,255,.12);color:#fff;font-size:22px;padding:14px}
+.hint{font-size:19px;color:var(--soft);margin:10px 0 0}
+.intro{height:100%;display:grid;place-content:center;justify-items:center;gap:28px;text-align:center}
+#stage .intro .big{font-size:170px}
+.rdy{font-size:90px;margin:0}
+.board{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:22px;width:1500px;margin:0 auto}
+.board h2,.end h2{font-size:120px;color:var(--sun);margin:0;text-shadow:0 7px 0 var(--deep)}
+.lb{list-style:none;margin:0;padding:0;display:grid;gap:16px;align-content:start;overflow:auto}
+.lb li{display:grid;grid-template-columns:70px auto minmax(0,1fr) auto;align-items:center;gap:20px;font-size:40px;font-weight:700}
+.lb .rk{color:var(--sun);text-align:right;font-size:56px}
+#stage .lb .av{width:64px;height:64px;font-size:30px}
+.barw{height:22px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin-top:8px}
 .barw i{display:block;height:100%;background:var(--pc);border-radius:99px;transition:width 1.2s}
 .lb .pts{font-variant-numeric:tabular-nums;white-space:nowrap}
-.end{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;text-align:center}
-.pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:clamp(10px,1.6vw,28px);width:min(100%,980px);margin:0 auto;min-height:0}
-.pod>div{display:grid;justify-items:center;gap:6px}
-.pod .av{width:clamp(56px,5.6vw,100px);height:clamp(56px,5.6vw,100px);font-size:clamp(24px,2.5vw,44px)}
-.pod .nm{font-weight:800;font-size:clamp(18px,1.9vw,34px);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pod .sc{font-size:clamp(15px,1.3vw,22px);color:var(--soft)}
-.blk{width:100%;border-radius:18px 18px 0 0;background:#fff;color:var(--dark);display:grid;place-items:start center;padding-top:8px;font-size:clamp(40px,5vw,96px)}
-.p1 .blk{height:clamp(120px,28vh,310px);background:var(--sun)}
-.p2 .blk{height:clamp(90px,20vh,220px)}
-.p3 .blk{height:clamp(64px,14vh,160px)}
-.rest{margin:0;color:var(--soft);font-size:clamp(15px,1.3vw,22px)}
-.endb{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.endb .next{width:auto;padding:13px 26px}
+.end{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:18px;text-align:center}
+.pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:36px;width:1300px;margin:0 auto;min-height:0}
+.pod>div{display:grid;justify-items:center;gap:8px}
+#stage .pod .av{width:120px;height:120px;font-size:54px}
+.pod .nm{font-weight:800;font-size:42px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod .sc{font-size:28px;color:var(--soft)}
+.blk{width:100%;border-radius:24px 24px 0 0;background:#fff;color:var(--dark);display:grid;place-items:start center;padding-top:10px;font-size:110px}
+.p1 .blk{height:330px;background:var(--sun)}
+.p2 .blk{height:230px}
+.p3 .blk{height:160px}
+.rest{margin:14px 0 0;color:var(--soft);font-size:28px}
+.endb{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.endb .next{width:auto;padding:18px 36px}
+/* phone and speaker */
 #phone{display:grid;grid-template-rows:auto minmax(0,1fr)}
 .pbar{display:flex;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top,0px)) var(--gr) 10px var(--gl);background:rgba(5,12,70,.66)}
 .pbar .nm{font-weight:800;margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:18px}
@@ -164,41 +182,40 @@ section{height:100%}
 .ps{display:grid;place-content:center;justify-items:center;text-align:center;gap:16px}
 .ps h2{font-size:clamp(34px,10vw,60px);margin:0;color:var(--sun)}
 .ps p{margin:0;font-size:18px;color:var(--soft);max-width:22em}
-.ps .av{width:84px;height:84px;font-size:38px}
+.ps>.av{width:84px;height:84px;font-size:38px}
 .pform{display:grid;gap:12px;width:min(100%,380px)}
-.pform label{font-size:14px;color:var(--soft);text-align:left;margin-bottom:-6px}
-.pform input{background:#fff;color:var(--dark);border:0;border-radius:14px;padding:14px;font-size:20px;text-align:center}
+.pform label:not(.ck){font-size:14px;color:var(--soft);text-align:left;margin-bottom:-6px}
+.pform input:not([type=checkbox]),.pform select{background:#fff;color:var(--dark);border:0;border-radius:14px;padding:14px;font-size:20px;text-align:center;width:100%}
+.pform select{font-size:17px;text-align:left}
 .pform #cdIn{font-family:"Fira Sans Extra Condensed",sans-serif;font-weight:900;font-size:30px;letter-spacing:.2em;padding:8px}
+.ck{display:flex;gap:12px;align-items:center;font-size:16px;color:#fff;text-align:left;background:rgba(255,255,255,.08);border-radius:14px;padding:12px}
+.ck input{width:24px;height:24px;accent-color:var(--sun);flex:none;margin:0}
 .sw{display:grid;grid-template-columns:repeat(4,44px);gap:12px;justify-content:center}
 .sw button{width:44px;height:44px;border-radius:50%;border:3px solid transparent;background:var(--pc)}
 .sw button[aria-pressed=true]{border-color:#fff;box-shadow:inset 0 0 0 3px var(--dark)}
-.err{margin:0;color:#ffd0c4;min-height:1.4em}
+.err{margin:0;color:#ffd0c4;min-height:1.4em;font-size:15px}
 .pq{display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px}
 .pqh{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;color:var(--soft)}
 .pqh b{color:var(--sun);font-size:26px;font-variant-numeric:tabular-nums}
 .pgrid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;min-height:min(66vh,560px)}
-.pgrid .plate{flex-direction:column;justify-content:center;text-align:center;gap:6px;padding:12px 8px}
-.pgrid .shp{width:min(15vw,64px)}
+.pgrid .plate{flex-direction:column;justify-content:center;text-align:center;gap:6px;padding:12px 8px;border-radius:20px;box-shadow:0 7px 0 rgba(0,0,0,.28)}
+.pgrid .shp,.res .shp{width:min(15vw,64px);height:min(15vw,64px);border-radius:14px}
+.pgrid .lt{font-size:28px}
 .pgrid .pt{font-size:clamp(16px,4.4vw,22px)}
 .pgrid .plate:active{transform:translateY(4px);box-shadow:0 3px 0 rgba(0,0,0,.28)}
 .res{border-radius:26px;padding:30px 20px;color:var(--dark);background:var(--k);display:grid;place-content:center;justify-items:center;gap:12px;text-align:center}
 .res h2{font-size:clamp(44px,13vw,80px);margin:0}
 .res p{margin:0;font-size:19px;font-weight:600;max-width:20em}
-.res .shp{width:96px;border-radius:22px}
+.res .shp{width:96px;height:96px;border-radius:22px}
 .res .pts{font-size:clamp(56px,18vw,110px)}
-#conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
-@media (prefers-reduced-motion:reduce){.rays,.mc.on .eq i,.pc.new{animation:none}}
-@media (max-width:899px),(max-height:540px){
-body{overflow:auto}
-#host{height:auto;min-height:100%}
-.lobby,.qwrap{grid-template-columns:minmax(0,1fr);height:auto}
-.lobR{height:auto}
-.join{flex-wrap:wrap}
-.plates{min-height:300px}
-.side{min-height:220px}
-.qcard{padding-right:clamp(110px,24vw,140px)}
-.board,.end{height:auto}
-}
+.spkv{width:150px;height:150px;border-radius:50%;background:var(--sun);display:grid;place-items:center;box-shadow:0 8px 0 #b37f00}
+.spkv .eq{height:64px;gap:9px}
+.spkv .eq i{width:14px;height:14px;background:var(--dark);border-radius:7px}
+.spkv.on .eq i{animation:eq2 .45s ease-in-out infinite alternate}
+@keyframes eq2{to{height:64px}}
+.spkcap{color:#fff!important;min-height:3em}
+#conf{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:5}
+@media (prefers-reduced-motion:reduce){.rays,.mc.on .eq i,.spkv.on .eq i,.pc.new{animation:none}}
 </style>
 </head>
 <body>
@@ -209,21 +226,24 @@ body{overflow:auto}
   <h1 class="disp big">Κουίζ στο Σαλόνι</h1>
   <p class="sub">Το τηλεπαιχνίδι του σπιτιού. Η τηλεόραση δείχνει τις ερωτήσεις και ο παρουσιαστής τις διαβάζει δυνατά. Τα κινητά γίνονται κουμπιά απάντησης.</p>
   <div class="roles">
-    <button class="role" id="asTv"><svg viewBox="0 0 84 60"><rect x="4" y="4" width="76" height="44" rx="6" fill="#1631c4"/><rect x="12" y="11" width="60" height="12" rx="3" fill="#fff"/><rect x="12" y="27" width="28" height="7" rx="2" fill="#ff5a36"/><rect x="44" y="27" width="28" height="7" rx="2" fill="#ffbf1f"/><rect x="12" y="37" width="28" height="7" rx="2" fill="#17c48c"/><rect x="44" y="37" width="28" height="7" rx="2" fill="#ff74b4"/><rect x="30" y="51" width="24" height="5" rx="2" fill="#0e1446"/></svg><b>Αυτή είναι η τηλεόραση</b><span>Δείχνει τις ερωτήσεις και μιλάει ο παρουσιαστής</span></button>
+    <button class="role" id="asTv"><svg viewBox="0 0 84 60"><rect x="4" y="4" width="76" height="44" rx="6" fill="#1631c4"/><rect x="12" y="11" width="60" height="12" rx="3" fill="#fff"/><rect x="12" y="27" width="28" height="7" rx="2" fill="#ff5a36"/><rect x="44" y="27" width="28" height="7" rx="2" fill="#ffbf1f"/><rect x="12" y="37" width="28" height="7" rx="2" fill="#17c48c"/><rect x="44" y="37" width="28" height="7" rx="2" fill="#ff74b4"/><rect x="30" y="51" width="24" height="5" rx="2" fill="#0e1446"/></svg><b>Αυτή είναι η τηλεόραση</b><span>Δείχνει τις ερωτήσεις και τη βαθμολογία</span></button>
     <button class="role" id="asPhone"><svg viewBox="0 0 84 60"><rect x="26" y="2" width="32" height="56" rx="7" fill="#0e1446"/><rect x="30" y="9" width="11" height="19" rx="2" fill="#ff5a36"/><rect x="43" y="9" width="11" height="19" rx="2" fill="#ffbf1f"/><rect x="30" y="31" width="11" height="19" rx="2" fill="#17c48c"/><rect x="43" y="31" width="11" height="19" rx="2" fill="#ff74b4"/></svg><b>Παίζω από το κινητό</b><span>Απαντάς με τα τέσσερα χρωματιστά κουμπιά</span></button>
+    <button class="role" id="asSpk"><svg viewBox="0 0 84 60"><path d="M18 22h12l16-13v42L30 38H18z" fill="#0e1446"/><path d="M54 20c5 5 5 15 0 20M61 13c9 9 9 25 0 34" fill="none" stroke="#ffbf1f" stroke-width="5" stroke-linecap="round"/></svg><b>Ηχείο παρουσιαστή</b><span>Ένα κινητό ή laptop διαβάζει δυνατά τις ερωτήσεις</span></button>
   </div>
 </section>
 
 <section id="host" hidden>
-  <header class="bar">
-    <div class="brand" id="brand"></div>
-    <div class="meta" id="hMeta"></div>
-    <div class="mc" id="mc"><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span>Παρουσιαστής</span><button id="mcBtn">Σίγαση</button></div>
-    <div class="conn" id="conn">Σύνδεση…</div>
-    <button class="fs" id="fsBtn">Πλήρης οθόνη</button>
-  </header>
-  <main class="hmain" id="hMain"></main>
-  <footer class="cap"><p id="cap" aria-live="polite"></p></footer>
+  <div id="stage">
+    <header class="bar">
+      <div class="brand" id="brand"></div>
+      <div class="meta" id="hMeta"></div>
+      <div class="mc" id="mc"><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span id="mcLbl">Παρουσιαστής</span><button id="mcBtn">Σίγαση</button></div>
+      <div class="conn" id="conn">Σύνδεση…</div>
+      <button class="fs" id="fsBtn">Πλήρης οθόνη</button>
+    </header>
+    <main class="hmain" id="hMain"></main>
+    <footer class="cap"><p id="cap" aria-live="polite"></p></footer>
+  </div>
 </section>
 
 <section id="phone" hidden>
@@ -340,6 +360,7 @@ const cleanCol = c => PCOL.includes(c) ? c : PCOL[0];
 const cleanId = s => typeof s === 'string' ? s.replace(/[^a-z0-9]/gi, '').slice(0, 20) : '';
 const marks = () => SH.map((s, i) => `<span class="mk k${i}">${s}</span>`).join('');
 const av = p => `<span class="av" style="--pc:${cleanCol(p.col)}">${esc(Array.from(p.name || '?')[0].toUpperCase())}</span>`;
+const EQ = '<div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>';
 
 let role = null;
 const H = { gid: '', phase: 'lobby', set: { cats: Object.keys(CATS), count: 15, time: 20, voice: 'auto', sfx: true }, players: {}, deck: [], n: -1, cur: null, answers: {}, res: {}, local: {}, fast: null, left: 0, reading: false, used: [], qStart: 0, deadline: 0, prevVoice: 'auto' };
@@ -370,61 +391,69 @@ const isFile = location.protocol === 'file:';
 const baseUrl = location.href.split(/[?#]/)[0];
 const joinUrl = () => `${baseUrl}?k=${CODE}`;
 
+/* ---------- TV stage: always 16:9, scaled to fit the screen ---------- */
+let zoom = Number(LS.get('kq-zoom'));
+if (!(zoom >= .7 && zoom <= 1)) zoom = 1;
+function fit() {
+  const w = window.innerWidth || document.documentElement.clientWidth, h = window.innerHeight || document.documentElement.clientHeight;
+  document.documentElement.style.setProperty('--s', String(Math.max(.1, Math.min(w / 1920, h / 1080) * zoom)));
+}
+window.addEventListener('resize', fit);
+if (window.visualViewport) window.visualViewport.addEventListener('resize', fit);
+fit();
+function setZoom(z) { zoom = Math.round(Math.min(1, Math.max(.7, z)) * 100) / 100; LS.set('kq-zoom', zoom); fit(); const el = $('zoomV'); if (el) el.textContent = Math.round(zoom * 100) + '%'; }
+
 /* ---------- voice (browser speech, Greek) ---------- */
-const synthOK = 'speechSynthesis' in window;
-let voices = [], speaking = false;
+const synthOK = 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function';
+let voices = [], speaking = false, sayTok = 0;
+const natural = v => /natural|online|neural|google/i.test(v.name) ? 1 : 0;
 function loadVoices() {
   if (!synthOK) return;
-  try { voices = speechSynthesis.getVoices().filter(v => /^el([-_]|$)/i.test(v.lang)).sort((a, b) => (/natural|online|neural/i.test(b.name) ? 1 : 0) - (/natural|online|neural/i.test(a.name) ? 1 : 0)); } catch (e) { voices = []; }
-  if (role === 'tv' && H.phase === 'lobby') updVoiceUI();
+  try { voices = speechSynthesis.getVoices().filter(v => /^el([-_]|$)/i.test(v.lang)).sort((a, b) => natural(b) - natural(a)); } catch (e) { voices = []; }
+  if (role === 'tv') updVoiceUI();
+  if (role === 'phone' || role === 'spk') { fillPhoneVoice(); sendHello(); }
 }
-if (synthOK) { loadVoices(); try { speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch (e) { speechSynthesis.onvoiceschanged = loadVoices; } }
-const curVoice = () => H.set.voice === 'off' ? null : (voices.find(v => v.name === H.set.voice) || voices[0] || null);
+if (synthOK) { loadVoices(); try { speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch (e) { speechSynthesis.onvoiceschanged = loadVoices; } setTimeout(loadVoices, 1500); }
+const pickVoice = name => name === 'off' ? null : (voices.find(v => v.name === name) || voices[0] || null);
+function voiceOpts(sel, cur, withOff) {
+  const opts = [['auto', voices.length ? 'Αυτόματη ελληνική φωνή' : 'Δεν βρέθηκε ελληνική φωνή'], ...voices.map(v => [v.name, v.name.replace(/^Microsoft\s+/, '').replace(/\s*-\s*Greek.*$/i, '')]), ...(withOff ? [['off', 'Χωρίς φωνή (μόνο λεζάντες)']] : [])];
+  sel.innerHTML = opts.map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join('');
+  sel.value = opts.some(o => o[0] === cur) ? cur : 'auto';
+}
 function chunk(t) {
   const parts = t.match(/[^.!;?…]+[.!;?…]*\s*/g) || [t], out = [];
   for (const p of parts) { if (out.length && (out[out.length - 1] + p).length < 200) out[out.length - 1] += p; else out.push(p); }
   return out.map(s => s.trim()).filter(Boolean);
 }
-function say(text, quiet = 0, keepCap = false) {
-  if (!keepCap) setCap(text);
-  const v = synthOK && curVoice();
-  if (!v) return sleep(quiet);
-  const p = new Promise(res => {
+function speakLocal(text, v, onState) {
+  const tok = ++sayTok;
+  const st = on => { if (tok === sayTok && onState) onState(on); };
+  return new Promise(res => {
+    let done = false;
+    const fin = () => { if (done) return; done = true; st(false); res(); };
     try {
       speechSynthesis.cancel();
       setTimeout(() => {
+        if (tok !== sayTok) return fin();
         try {
           speechSynthesis.resume();
           const parts = chunk(text);
           parts.forEach((t, i) => {
             const u = new SpeechSynthesisUtterance(t);
             u.voice = v; u.lang = v.lang; u.rate = 1;
-            if (i === 0) u.onstart = () => { speaking = true; renderMc(); };
-            const done = () => { speaking = false; renderMc(); res(); };
-            u.onerror = done;
-            if (i === parts.length - 1) u.onend = done;
+            if (i === 0) u.onstart = () => st(true);
+            u.onerror = fin;
+            if (i === parts.length - 1) u.onend = fin;
             speechSynthesis.speak(u);
           });
-        } catch (e) { res(); }
+        } catch (e) { fin(); }
       }, 60);
-    } catch (e) { res(); }
+    } catch (e) { fin(); }
+    setTimeout(fin, 6000 + text.length * 100);
   });
-  return Promise.race([p, sleep(6000 + text.length * 100)]);
 }
-function hush() { try { speechSynthesis.cancel(); } catch (e) {} speaking = false; renderMc(); }
-function setCap(t) { const c = $('cap'); if (c) c.textContent = t; }
-function renderMc() {
-  const mc = $('mc'); if (!mc) return;
-  mc.classList.toggle('on', speaking);
-  $('mcBtn').textContent = speaking ? 'Σταμάτα' : (H.set.voice === 'off' ? 'Φωνή' : 'Σίγαση');
-}
-$('mcBtn').onclick = () => {
-  if (speaking) return hush();
-  if (H.set.voice === 'off') H.set.voice = H.prevVoice || 'auto'; else { H.prevVoice = H.set.voice; H.set.voice = 'off'; }
-  saveSet(); renderMc(); const s = $('voiceSel'); if (s) s.value = H.set.voice;
-};
-$('fsBtn').onclick = () => { try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (e) {} };
-document.addEventListener('fullscreenchange', () => { $('fsBtn').textContent = document.fullscreenElement ? 'Έξοδος' : 'Πλήρης οθόνη'; });
+function primeSpeech() { try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {} }
+
 let wake = null;
 async function keepAwake() { try { if ('wakeLock' in navigator && !wake && document.visibilityState === 'visible') { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); } } catch (e) {} }
 
@@ -448,25 +477,29 @@ const FX = {
 };
 function sfx(k) { if (!H.set.sfx || !AC) return; try { FX[k]?.(); } catch (e) {} }
 document.addEventListener('pointerdown', () => { if (role === 'tv') ensureAudio(); keepAwake(); });
+document.addEventListener('keydown', () => { if (role === 'tv') ensureAudio(); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && role) keepAwake(); });
 
 /* ---------- roles ---------- */
 $('pickMarks').innerHTML = marks();
-$('brand').innerHTML = `<span class="marks" style="gap:3px">${marks()}</span><span class="disp">Κουίζ στο Σαλόνι</span>`;
+$('brand').innerHTML = `<span class="marks">${marks()}</span><span class="disp">Κουίζ στο Σαλόνι</span>`;
 function setRole(r) {
   role = r; LS.set('kq-role', r);
-  $('pick').hidden = !!r; $('host').hidden = r !== 'tv'; $('phone').hidden = r !== 'phone';
-  document.body.className = r === 'tv' ? 'tv' : r === 'phone' ? 'ph' : '';
+  $('pick').hidden = !!r; $('host').hidden = r !== 'tv'; $('phone').hidden = !(r === 'phone' || r === 'spk');
+  document.body.className = r === 'tv' ? 'tv' : r ? 'ph' : '';
   if (r === 'tv') hostInit();
-  if (r === 'phone') phoneInit();
+  if (r === 'phone' || r === 'spk') phoneInit();
 }
 function switchRole() { LS.set('kq-role', null); location.href = baseUrl; }
 $('asTv').onclick = () => { ensureAudio(); setRole('tv'); };
 $('asPhone').onclick = () => setRole('phone');
+$('asSpk').onclick = () => setRole('spk');
 
 /* ---------- host: connection ---------- */
 let peer = null;
-const conns = new Map(); // DataConnection -> player id
+const conns = new Map();     // DataConnection -> player id ('' for a speaker-only device)
+const spkConns = new Map();  // DataConnection -> { name } of devices that speak for the presenter
+const sayWait = new Map();
 const newCode = () => String(1000 + Math.floor(Math.random() * 9000));
 async function hostNet() {
   if (!(await peerReady)) { net = 'none'; netChanged(); return; }
@@ -495,16 +528,22 @@ function onPhoneData(c, d) {
   if (!d || typeof d !== 'object') return;
   if (d.t === 'hello') {
     const id = cleanId(d.pid), nm = cleanName(d.nm), col = cleanCol(d.col);
-    if (!id || !nm || id.startsWith('loc')) return;
-    for (const [cc, pid] of conns) if (pid === id && cc !== c) { conns.delete(cc); try { cc.close(); } catch (e) {} }
+    if (!id || id.startsWith('loc')) return;
+    if (d.spk && d.can) spkConns.set(c, { name: nm || 'ηχείο' }); else spkConns.delete(c);
+    if (!nm) { conns.set(c, ''); spkChanged(); sendState(c); return; }
+    for (const [cc, pid] of conns) if (pid === id && cc !== c) { conns.delete(cc); spkConns.delete(cc); try { cc.close(); } catch (e) {} }
     conns.set(c, id);
     let pl = H.players[id];
     if (!pl) { pl = H.players[id] = { name: nm, col, score: 0, local: false, on: true }; sfx('join'); }
     else { pl.name = nm; pl.col = col; pl.on = true; }
     if (d.a) takeAnswer(id, d.a);
-    playersChanged(); sendState(c);
+    spkChanged(); playersChanged(); sendState(c);
   } else if (d.t === 'ans') {
     const id = conns.get(c); if (id && takeAnswer(id, d)) { sfx('lock'); updSide(); }
+  } else if (d.t === 'said') {
+    const r = sayWait.get(String(d.id)); if (r) r();
+  } else if (d.t === 'spk') {
+    if (spkConns.has(c)) { speaking = !!d.on; renderMc(); }
   }
 }
 function takeAnswer(id, a) {
@@ -513,6 +552,7 @@ function takeAnswer(id, a) {
   H.answers[id] = { c: a.c, ms: performance.now() - H.qStart }; return true;
 }
 function dropConn(c) {
+  if (spkConns.delete(c)) spkChanged();
   const id = conns.get(c); conns.delete(c);
   if (!id || [...conns.values()].includes(id)) return;
   const pl = H.players[id]; if (!pl) return;
@@ -520,6 +560,7 @@ function dropConn(c) {
   playersChanged();
 }
 function playersChanged() { if (H.phase === 'lobby') updLobbyPlayers(); else updSide(); pushHost(); }
+function spkChanged() { if (H.phase === 'lobby') updVoiceUI(); renderMc(); }
 function stateMsg() {
   const g = { gid: H.gid, ph: H.phase, n: H.n, tot: H.deck.length, left: H.left, rd: H.reading ? 1 : 0, sc: {} };
   for (const [id, p] of Object.entries(H.players)) g.sc[id] = p.score;
@@ -542,6 +583,56 @@ function renderConn() {
   c.style.setProperty('--dot', net === 'ok' ? '#17c48c' : net === 'none' ? '#ff5a36' : '#ffbf1f');
 }
 
+/* ---------- host: presenter voice ---------- */
+const activeSpeaker = () => { for (const c of spkConns.keys()) if (c.open) return c; return null; };
+function voiceSource() { if (H.set.voice === 'off') return 'off'; if (activeSpeaker()) return 'spk'; if (synthOK && pickVoice(H.set.voice)) return 'tv'; return 'none'; }
+function say(text, quiet = 0, keepCap = false) {
+  if (!keepCap) setCap(text);
+  if (H.set.voice === 'off') return sleep(quiet);
+  const sc = activeSpeaker();
+  if (sc) {
+    const id = rid();
+    const p = new Promise(res => { sayWait.set(id, res); try { sc.send({ t: 'say', id, text }); } catch (e) { res(); } });
+    return Promise.race([p, sleep(8000 + text.length * 100)]).then(() => { sayWait.delete(id); });
+  }
+  const v = synthOK && pickVoice(H.set.voice);
+  if (!v) return sleep(quiet);
+  return speakLocal(text, v, on => { speaking = on; renderMc(); });
+}
+function hush() {
+  sayTok++;
+  try { speechSynthesis.cancel(); } catch (e) {}
+  for (const c of spkConns.keys()) { try { if (c.open) c.send({ t: 'hush' }); } catch (e) {} }
+  speaking = false; renderMc();
+}
+function setCap(t) { const c = $('cap'); if (c) c.textContent = t; }
+function renderMc() {
+  const mc = $('mc'); if (!mc || role !== 'tv') return;
+  mc.classList.toggle('on', speaking);
+  $('mcLbl').textContent = { off: 'Παρουσιαστής: σίγαση', spk: 'Παρουσιαστής: ηχείο', tv: 'Παρουσιαστής', none: 'Παρουσιαστής: λεζάντες' }[voiceSource()];
+  $('mcBtn').textContent = speaking ? 'Σταμάτα' : (H.set.voice === 'off' ? 'Φωνή' : 'Σίγαση');
+}
+$('mcBtn').onclick = () => {
+  if (speaking) return hush();
+  if (H.set.voice === 'off') H.set.voice = H.prevVoice || 'auto'; else { H.prevVoice = H.set.voice; H.set.voice = 'off'; }
+  saveSet(); updVoiceUI();
+};
+$('fsBtn').onclick = () => { try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (e) {} };
+document.addEventListener('fullscreenchange', () => { $('fsBtn').textContent = document.fullscreenElement ? 'Έξοδος' : 'Πλήρης οθόνη'; setTimeout(fit, 100); });
+function updVoiceUI() {
+  const sel = $('voiceSel'); if (sel) voiceOpts(sel, H.set.voice, true);
+  const src = voiceSource();
+  let spkName = ''; for (const [c, v] of spkConns) if (c.open) { spkName = v.name; break; }
+  const msg = src === 'spk' ? `Η φωνή του παρουσιαστή βγαίνει από: ${spkName}.`
+    : src === 'off' ? 'Η φωνή είναι κλειστή: ο παρουσιαστής «μιλάει» μόνο με λεζάντες.'
+    : src === 'none' ? 'Αυτή η οθόνη δεν έχει ελληνική φωνή. Για φωνή: ανοίξτε τη σελίδα σε ένα κινητό και πατήστε «Ηχείο παρουσιαστή», ή τσεκάρετε «Να μιλάει ο παρουσιαστής» όταν μπαίνετε ως παίκτης.'
+    : '';
+  const n = $('voiceNote'); if (n) n.textContent = src === 'tv' ? 'Μιλάει αυτή η οθόνη.' : msg;
+  const w = $('vwarn');
+  if (w) { w.textContent = src === 'none' || src === 'spk' ? msg : ''; w.className = 'vw' + (src === 'none' ? ' bad' : ' ok'); w.hidden = !w.textContent; }
+  renderMc();
+}
+
 /* ---------- host: game ---------- */
 let tick = null, flow = 0;
 const seenChips = new Set();
@@ -552,7 +643,7 @@ function hostInit() {
     for (const [id, p] of Object.entries(g.players)) if (p && typeof p === 'object') H.players[cleanId(id)] = { name: cleanName(p.name) || '?', col: cleanCol(p.col), score: +p.score || 0, local: !!p.local, on: !!p.local };
     H.phase = 'board';
   }
-  renderHost(); pushHost(); hostNet(); keepAwake();
+  fit(); renderHost(); pushHost(); hostNet(); keepAwake();
   if (!tick) tick = setInterval(hostTick, 200);
 }
 function ranked() {
@@ -573,28 +664,30 @@ function renderHost() {
 }
 function lobbyHTML() {
   const s = H.set;
-  return `<div class="lobby"><div class="lobL"><div class="marks">${marks()}</div><h1 class="disp big">Κουίζ στο Σαλόνι</h1>
-  <p class="sub">Σωστή απάντηση 100 πόντοι, και το πιο γρήγορο χέρι παίρνει 50 μπόνους.</p>
-  <div class="join"><div class="qr" id="qr">Φόρτωση…</div><div class="jtx" id="jtx"></div></div></div>
+  return `<div class="lobby"><div class="lobL"><h1 class="disp big">Κουίζ στο Σαλόνι</h1>
+  <p class="sub">Σωστή απάντηση: 100 πόντοι. Το πιο γρήγορο χέρι: +50.</p>
+  <div class="join"><div class="qr" id="qr">Φόρτωση…</div><div class="jtx" id="jtx"></div></div>
+  <p class="vw" id="vwarn" hidden></p></div>
   <div class="lobR"><div class="lobS"><div class="card"><h3>Παίκτες <span id="pcount"></span></h3><div class="plist" id="lobP"></div>
   <form class="addl" id="addL"><input id="addName" maxlength="16" placeholder="Παίκτης χωρίς κινητό" autocomplete="off"><button class="btn">Προσθήκη</button></form><p class="note" id="roomNote"></p></div>
-  <div class="card set"><div class="row"><span>Κατηγορίες</span>${Object.entries(CATS).map(([k, v]) => `<button class="chip" data-cat="${k}" aria-pressed="${s.cats.includes(k)}">${esc(v)}</button>`).join('')}</div>
+  <div class="card set"><div class="row"><span>Μέγεθος εικόνας: αν η τηλεόραση κόβει τις άκρες, μικρύνετε</span><button class="btn" data-act="zout" aria-label="Μικρότερη εικόνα">−</button><b class="zv" id="zoomV">${Math.round(zoom * 100)}%</b><button class="btn" data-act="zin" aria-label="Μεγαλύτερη εικόνα">+</button></div>
+  <div class="row"><span>Φωνή αυτής της οθόνης</span><select id="voiceSel" aria-label="Φωνή παρουσιαστή"></select><button class="btn" data-act="test">Δοκιμή</button><button class="chip" data-act="sfx" aria-pressed="${s.sfx}">Ήχοι εφέ</button></div>
+  <p class="note" id="voiceNote" style="margin:0"></p>
   <div class="two"><div class="row"><span>Ερωτήσεις</span>${[10, 15, 20].map(n => `<button class="chip" data-count="${n}" aria-pressed="${s.count === n}">${n}</button>`).join('')}</div>
-  <div class="row"><span>Χρόνος ανά ερώτηση</span>${[15, 20, 30].map(n => `<button class="chip" data-time="${n}" aria-pressed="${s.time === n}">${n} δευτ.</button>`).join('')}</div></div>
-  <div class="row"><span>Φωνή παρουσιαστή</span><select id="voiceSel" aria-label="Φωνή παρουσιαστή"></select><button class="btn" data-act="test">Δοκιμή</button><button class="chip" data-act="sfx" aria-pressed="${s.sfx}">Ήχοι εφέ</button></div>
-  <p class="note" id="voiceNote" style="margin:0"></p></div></div>
+  <div class="row"><span>Χρόνος ανά ερώτηση</span>${[15, 20, 30].map(n => `<button class="chip" data-time="${n}" aria-pressed="${s.time === n}">${n}″</button>`).join('')}</div></div>
+  <div class="row"><span>Κατηγορίες</span>${Object.entries(CATS).map(([k, v]) => `<button class="chip" data-cat="${k}" aria-pressed="${s.cats.includes(k)}">${esc(v)}</button>`).join('')}</div></div></div>
   <button class="go disp" id="goBtn" data-act="start">Ξεκινάμε!</button>
   <button class="link" data-act="role">Αυτή η οθόνη δεν είναι η τηλεόραση;</button></div></div>`;
 }
 async function updJoin() {
   const qr = $('qr'), jt = $('jtx'); if (!qr) return;
-  if (isFile) { qr.innerHTML = 'Χωρίς QR'; jt.innerHTML = `<p class="warn">Η σελίδα άνοιξε από αρχείο στον υπολογιστή, οπότε τα κινητά δεν μπορούν να τη βρουν. Ανεβάστε την στο internet (π.χ. GitHub Pages) και ανοίξτε την από εκεί.</p>${net === 'ok' ? `<p class="code disp">${esc(CODE)}</p>` : ''}`; return; }
-  if (net === 'none') { qr.innerHTML = 'Χωρίς σύνδεση'; jt.innerHTML = '<p class="warn">Δεν φόρτωσε η σύνδεση με τα κινητά. Ελέγξτε το internet και ανανεώστε τη σελίδα, ή παίξτε με παίκτες χωρίς κινητό.</p>'; return; }
-  if (net !== 'ok') { qr.innerHTML = 'Φόρτωση…'; jt.innerHTML = '<p>Ετοιμάζω τον κωδικό του παιχνιδιού…</p>'; return; }
+  if (isFile) { qr.textContent = 'Χωρίς QR'; jt.innerHTML = `<p class="warn">Η σελίδα άνοιξε από αρχείο στον υπολογιστή, οπότε τα κινητά δεν μπορούν να τη βρουν. Ανοίξτε την από τη διεύθυνσή της στο internet.</p>${net === 'ok' ? `<p class="code disp">${esc(CODE)}</p>` : ''}`; return; }
+  if (net === 'none') { qr.textContent = 'Χωρίς σύνδεση'; jt.innerHTML = '<p class="warn">Δεν φόρτωσε η σύνδεση με τα κινητά. Ελέγξτε το internet και ανανεώστε τη σελίδα, ή παίξτε με παίκτες χωρίς κινητό.</p>'; return; }
+  if (net !== 'ok') { qr.textContent = 'Φόρτωση…'; jt.innerHTML = '<p>Ετοιμάζω τον κωδικό του παιχνιδιού…</p>'; return; }
   jt.innerHTML = `<p>Σκανάρετε με την κάμερα του κινητού</p><p>ή ανοίξτε <span class="url">${esc(baseUrl.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</span></p><p>με κωδικό παιχνιδιού</p><p class="code disp">${esc(CODE)}</p>`;
   const ok = await qrReady;
   if ($('qr') !== qr) return;
-  try { qr.innerHTML = ok ? qrSVG(joinUrl()) : 'Χωρίς QR: γράψτε τη διεύθυνση'; } catch (e) { qr.textContent = 'Χωρίς QR'; }
+  try { if (ok) qr.innerHTML = qrSVG(joinUrl()); else qr.textContent = 'Χωρίς QR: γράψτε τη διεύθυνση'; } catch (e) { qr.textContent = 'Χωρίς QR'; }
 }
 function updLobbyPlayers() {
   const el = $('lobP'); if (!el) return;
@@ -603,13 +696,6 @@ function updLobbyPlayers() {
   el.innerHTML = ps.length ? ps.map(([id, p]) => { const n = !seenChips.has(id); seenChips.add(id); return `<span class="pc${n ? ' new' : ''}">${av(p)}${esc(p.name)}${p.local ? ` <small>χωρίς κινητό</small><button data-rm="${id}" aria-label="Αφαίρεση">×</button>` : ''}</span>`; }).join('') : '<p class="empty">Κανείς ακόμα. Οι παίκτες εμφανίζονται εδώ μόλις μπουν από το κινητό τους.</p>';
   $('goBtn').disabled = !ps.length;
   $('roomNote').textContent = 'Όποιος δεν έχει κινητό μπαίνει από εδώ: λέει την απάντηση δυνατά και πατάτε ότι τη βρήκε.';
-}
-function updVoiceUI() {
-  const sel = $('voiceSel'), n = $('voiceNote'); if (!sel) return;
-  const opts = [['auto', 'Αυτόματη ελληνική φωνή'], ...voices.map(v => [v.name, v.name.replace(/^Microsoft\s+/, '').replace(/\s*-\s*Greek.*$/i, '')]), ['off', 'Χωρίς φωνή (μόνο λεζάντες)']];
-  sel.innerHTML = opts.map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join('');
-  sel.value = opts.some(o => o[0] === H.set.voice) ? H.set.voice : 'auto';
-  n.textContent = !synthOK ? 'Αυτός ο browser δεν έχει φωνή. Ο παρουσιαστής θα «μιλάει» με λεζάντες.' : voices.length ? '' : 'Δεν βρέθηκε ελληνική φωνή σε αυτόν τον browser, οπότε ο παρουσιαστής θα «μιλάει» με λεζάντες. Το Microsoft Edge έχει πολύ φυσικές ελληνικές φωνές.';
 }
 function qHTML() {
   const c = H.cur, rv = H.phase === 'reveal', counts = [0, 0, 0, 0];
@@ -640,20 +726,20 @@ function updSide() {
     if (rv && !p.local) { const r = H.res[p.id]; tag = r > 0 ? `<span class="tag">+${r}</span>` : `<span class="tag z">${r === 0 ? 'Λάθος' : 'Δεν απάντησε'}</span>`; }
     return `<li class="${cls}">${av(p)}<span class="nm">${esc(p.name)}</span>${tag || '<span></span>'}<span class="sc">${p.score}</span></li>`;
   }).join('')}</ul>
-  <div>${rv ? `<button class="next" data-act="next">Επόμενη</button><p class="hint">${hasLocal ? 'Πατήστε όσους παίκτες χωρίς κινητό το βρήκαν, μετά «Επόμενη».' : 'Συνεχίζει μόνο του σε λίγο. Πλήκτρο: κενό.'}</p>` : `<button class="next ghost" data-act="skip">Τέλος χρόνου</button>`}</div>`;
+  <div>${rv ? `<button class="next" data-act="next">Επόμενη</button><p class="hint">${hasLocal ? 'Πατήστε όσους παίκτες χωρίς κινητό το βρήκαν, μετά «Επόμενη».' : 'Συνεχίζει μόνο του σε λίγο.'}</p>` : `<button class="next ghost" data-act="skip">Τέλος χρόνου</button>`}</div>`;
 }
 function boardHTML() {
   const r = ranked(), max = Math.max(1, ...r.map(p => p.score));
   return `<div class="board"><h2 class="disp">Βαθμολογία</h2><ol class="lb">${r.map(p => `<li><span class="rk disp">${p.rank}</span>${av(p)}<div><span>${esc(p.name)}</span><div class="barw"><i style="width:${Math.max(2, p.score / max * 100)}%;--pc:${cleanCol(p.col)}"></i></div></div><span class="pts">${p.score} π.</span></li>`).join('')}</ol>
-  <div class="endb"><button class="next" data-act="next">Επόμενη ερώτηση</button><button class="next ghost" style="width:auto;padding:13px 22px" data-act="lobby">Λόμπι</button></div></div>`;
+  <div class="endb"><button class="next" data-act="next">Επόμενη ερώτηση</button><button class="next ghost" data-act="lobby">Λόμπι</button></div></div>`;
 }
 function endHTML() {
   const r = ranked(), top = r.filter(p => p.score === r[0]?.score);
   const slot = (p, k) => p ? `<div class="p${k}">${av(p)}<span class="nm">${esc(p.name)}</span><span class="sc">${p.score} πόντοι</span><div class="blk disp">${p.rank}</div></div>` : '<div></div>';
   const rest = r.slice(3);
   return `<div class="end"><h2 class="disp">${top.length > 1 ? 'Ισοπαλία στην κορυφή!' : `Πρώτη θέση: ${esc(r[0]?.name)}!`}</h2>
-  <div><div class="pod">${slot(r[1], 2)}${slot(r[0], 1)}${slot(r[2], 3)}</div>${rest.length ? `<p class="rest">Ακολουθούν: ${rest.map(p => `${esc(p.name)} (${p.score})`).join(', ')}</p>` : ''}</div>
-  <div class="endb"><button class="next" data-act="again">Νέο παιχνίδι</button><button class="next ghost" style="width:auto;padding:13px 22px" data-act="lobby">Πίσω στο λόμπι</button></div></div>`;
+  <div style="align-self:end"><div class="pod">${slot(r[1], 2)}${slot(r[0], 1)}${slot(r[2], 3)}</div>${rest.length ? `<p class="rest">Ακολουθούν: ${rest.map(p => `${esc(p.name)} (${p.score})`).join(', ')}</p>` : ''}</div>
+  <div class="endb"><button class="next" data-act="again">Νέο παιχνίδι</button><button class="next ghost" data-act="lobby">Πίσω στο λόμπι</button></div></div>`;
 }
 function hostTick() {
   if (role !== 'tv' || H.phase !== 'question' || H.reading) return;
@@ -778,12 +864,14 @@ $('hMain').addEventListener('click', e => {
   if (act === 'start' || act === 'again') startGame();
   else if (act === 'test') say('Καλησπέρα σας! Είμαι ο παρουσιαστής σας απόψε. Καλή επιτυχία σε όλους!');
   else if (act === 'sfx') { s.sfx = !s.sfx; saveSet(); b.setAttribute('aria-pressed', s.sfx); }
+  else if (act === 'zin') setZoom(zoom + .05);
+  else if (act === 'zout') setZoom(zoom - .05);
   else if (act === 'next') next();
   else if (act === 'skip') { hush(); reveal(true); }
   else if (act === 'lobby') toLobby();
   else if (act === 'role') switchRole();
 });
-$('hMain').addEventListener('change', e => { if (e.target.id === 'voiceSel') { H.set.voice = e.target.value; if (H.set.voice !== 'off') H.prevVoice = H.set.voice; saveSet(); renderMc(); } });
+$('hMain').addEventListener('change', e => { if (e.target.id === 'voiceSel') { H.set.voice = e.target.value; if (H.set.voice !== 'off') H.prevVoice = H.set.voice; saveSet(); updVoiceUI(); } });
 $('hMain').addEventListener('submit', e => {
   e.preventDefault();
   if (e.target.id !== 'addL') return;
@@ -795,6 +883,8 @@ document.addEventListener('keydown', e => {
   if (role !== 'tv' || e.target.closest('button,input,select,textarea')) return;
   if ((e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') && (H.phase === 'reveal' || H.phase === 'board')) { e.preventDefault(); next(); }
   if (e.key === 'f' || e.key === 'F') $('fsBtn').click();
+  if (e.key === '-') setZoom(zoom - .05);
+  if (e.key === '+' || e.key === '=') setZoom(zoom + .05);
 });
 function confetti() {
   if (reduce) return;
@@ -811,14 +901,17 @@ function confetti() {
   requestAnimationFrame(fr);
 }
 
-/* ---------- phone ---------- */
+/* ---------- phone (player) and presenter speaker ---------- */
 const urlCode = (new URLSearchParams(location.search).get('k') || '').replace(/\D/g, '').slice(0, 4);
-const ME = Object.assign({ pid: 'p' + rid(), nm: '', col: pickOne(PCOL), code: '' }, LS.get('kq-me') || {});
+const ME = Object.assign({ pid: 'p' + rid(), nm: '', col: pickOne(PCOL), code: '', spk: false, voice: 'auto' }, LS.get('kq-me') || {});
 if (typeof ME.pid !== 'string' || !/^p[a-z0-9]{4,19}$/.test(ME.pid)) ME.pid = 'p' + rid();
-ME.nm = cleanName(ME.nm); ME.col = cleanCol(ME.col); ME.code = urlCode || String(ME.code || '').replace(/\D/g, '').slice(0, 4);
+ME.nm = cleanName(ME.nm); ME.col = cleanCol(ME.col); ME.code = urlCode || String(ME.code || '').replace(/\D/g, '').slice(0, 4); ME.spk = !!ME.spk; if (typeof ME.voice !== 'string') ME.voice = 'auto';
 LS.set('kq-me', ME);
-let joined = false, myA = null, HOST = null, pKey = '', pPeer = null, pConn = null, retryT = null;
+let joined = false, myA = null, HOST = null, pKey = '', pPeer = null, pConn = null, retryT = null, spkCap = '', pSpeaking = false;
+const myVoice = () => synthOK ? pickVoice(ME.voice) : null;
+const iSpeak = () => role === 'spk' || (role === 'phone' && ME.spk);
 function phoneInit() { renderPhone(true); }
+function sendHello() { try { if (pConn && pConn.open) pConn.send({ t: 'hello', pid: ME.pid, nm: role === 'spk' ? '' : ME.nm, col: ME.col, a: myA, spk: iSpeak(), can: !!myVoice() }); } catch (e) {} }
 async function phoneConnect() {
   clearTimeout(retryT);
   if (!(await peerReady)) { net = 'none'; renderPhone(true); return; }
@@ -841,45 +934,77 @@ function dial() {
   try { pConn?.close(); } catch (e) {}
   const c = pPeer.connect(PREFIX + ME.code, { serialization: 'json', reliable: true });
   pConn = c;
-  c.on('open', () => { if (pConn !== c) return; net = 'ok'; c.send({ t: 'hello', pid: ME.pid, nm: ME.nm, col: ME.col, a: myA }); renderPhone(true); });
-  c.on('data', d => { if (pConn !== c || !d || d.t !== 'state' || !d.g || typeof d.g !== 'object') return; HOST = d.g; renderPhone(); });
+  c.on('open', () => { if (pConn !== c) return; net = 'ok'; sendHello(); renderPhone(true); });
+  c.on('data', d => {
+    if (pConn !== c || !d || typeof d !== 'object') return;
+    if (d.t === 'state' && d.g && typeof d.g === 'object') { HOST = d.g; if (role === 'phone') renderPhone(); }
+    else if (d.t === 'say' && typeof d.text === 'string' && iSpeak()) speakFor(c, String(d.id || '').slice(0, 20), d.text.slice(0, 2000));
+    else if (d.t === 'hush') { sayTok++; try { speechSynthesis.cancel(); } catch (e) {} }
+  });
   c.on('close', () => { if (pConn !== c) return; pConn = null; net = 'wait'; HOST = null; renderPhone(true); retry(2000); });
   c.on('error', () => { if (pConn !== c) return; retry(3000); });
   setTimeout(() => { if (pConn === c && !c.open) retry(10); }, 9000);
 }
-function retry(ms) { clearTimeout(retryT); retryT = setTimeout(() => { if (role === 'phone' && joined && !(pConn && pConn.open)) phoneConnect(); }, ms); }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && role === 'phone' && joined && !(pConn && pConn.open)) phoneConnect(); });
+function retry(ms) { clearTimeout(retryT); retryT = setTimeout(() => { if ((role === 'phone' || role === 'spk') && joined && !(pConn && pConn.open)) phoneConnect(); }, ms); }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && (role === 'phone' || role === 'spk') && joined && !(pConn && pConn.open)) phoneConnect(); });
+function speakFor(c, id, text) {
+  const reply = m => { try { if (c.open) c.send(m); } catch (e) {} };
+  spkCap = text; updSpkView();
+  const v = myVoice();
+  if (!v) { reply({ t: 'said', id }); return; }
+  speakLocal(text, v, on => { pSpeaking = on; reply({ t: 'spk', on }); updSpkView(); }).then(() => reply({ t: 'said', id }));
+}
+function updSpkView() { const v = $('spkV'); if (v) v.classList.toggle('on', pSpeaking); const c = $('spkCap'); if (c && spkCap) c.textContent = spkCap; }
+function fillPhoneVoice() {
+  const sel = $('pVoiceSel'); if (sel) voiceOpts(sel, ME.voice, false);
+  const e = $('vErr'); if (e) e.textContent = !synthOK || !voices.length ? 'Αυτή η συσκευή δεν έχει ελληνική φωνή. Δοκιμάστε Chrome σε κινητό Android, Safari σε iPhone, ή Microsoft Edge σε υπολογιστή.' : '';
+}
 function meRank(g) {
   const sc = g.sc && typeof g.sc === 'object' ? g.sc : {}, mine = +sc[ME.pid] || 0, all = Object.values(sc).map(Number);
   return { score: mine, rank: 1 + all.filter(s => s > mine).length, of: Math.max(1, all.length) };
 }
 function msg(h, p, extra = '') { return `<div class="ps"><div class="marks">${marks()}</div><h2 class="disp">${h}</h2><p>${p}</p>${extra}</div>`; }
 function renderPhone(force) {
-  const g = HOST, answered = !!(g && myA && myA.g === g.gid && myA.n === g.n);
-  $('pAv').innerHTML = joined ? av({ name: ME.nm, col: ME.col }) : '';
-  $('pName').textContent = joined ? ME.nm : 'Κουίζ στο Σαλόνι';
-  $('pScore').textContent = joined && g && g.sc && ME.pid in g.sc ? `${+g.sc[ME.pid] || 0} πόντοι` : '';
+  const g = HOST, answered = !!(g && myA && myA.g === g.gid && myA.n === g.n), spk = role === 'spk';
+  $('pAv').innerHTML = joined && !spk ? av({ name: ME.nm, col: ME.col }) : '';
+  $('pName').textContent = spk ? 'Ηχείο παρουσιαστή' : joined ? ME.nm : 'Κουίζ στο Σαλόνι';
+  $('pScore').textContent = !spk && joined && g && g.sc && ME.pid in g.sc ? `${+g.sc[ME.pid] || 0} πόντοι` : '';
   const cd = $('pCd'); if (cd && g) cd.textContent = g.rd ? 'Ακούστε…' : String(+g.left || 0);
-  const key = JSON.stringify([net, joined, g && [g.gid, g.ph, g.n, g.ca, g.res && g.res[ME.pid], g.win, g.sc && g.sc[ME.pid], g.q], answered]);
+  const key = JSON.stringify(spk ? ['spk', net, joined] : [net, joined, g && [g.gid, g.ph, g.n, g.ca, g.res && g.res[ME.pid], g.win, g.sc && g.sc[ME.pid], g.q], answered]);
   if (!force && key === pKey) return;
   pKey = key;
-  $('pMain').innerHTML = phoneHTML(g, answered);
+  $('pMain').innerHTML = spk ? spkHTML() : phoneHTML(g, answered);
+  fillPhoneVoice(); updSpkView();
+}
+function netHTML(back) {
+  if (net === 'none') return msg('Δεν μπορώ να συνδεθώ', 'Δεν φόρτωσε η σύνδεση. Έλεγξε ότι έχεις internet και ανανέωσε τη σελίδα.', back);
+  if (net === 'notfound') return msg('Δεν βρέθηκε το παιχνίδι', `Δεν υπάρχει ανοιχτό παιχνίδι με κωδικό ${esc(ME.code)}. Έλεγξε τον κωδικό στην τηλεόραση. Ξαναδοκιμάζω μόνο μου…`, back);
+  return msg('Σύνδεση…', 'Συνδέομαι με την τηλεόραση.', back);
+}
+function spkHTML() {
+  const back = '<button class="link" data-act="rename">Αλλαγή κωδικού</button>';
+  if (!joined) return `<form class="ps" id="joinF"><div class="spkv">${EQ}</div><h2 class="disp">Ηχείο παρουσιαστή</h2><p>Αυτή η συσκευή θα διαβάζει δυνατά τις ερωτήσεις. Για δυνατό ήχο, συνδέστε την με Bluetooth στο ηχείο ή στο home cinema.</p><div class="pform">
+    <label for="cdIn">Κωδικός παιχνιδιού (φαίνεται στην τηλεόραση)</label><input id="cdIn" inputmode="numeric" pattern="[0-9]*" maxlength="4" value="${esc(ME.code)}" placeholder="0000" autocomplete="off">
+    <label for="pVoiceSel">Φωνή</label><select id="pVoiceSel"></select><p class="err" id="vErr"></p>
+    <button class="go disp">Σύνδεση</button><p class="err" id="nmErr"></p></div><button type="button" class="link" data-act="role">Άλλος ρόλος</button></form>`;
+  if (net !== 'ok') return netHTML(back);
+  return `<div class="ps"><div class="spkv" id="spkV">${EQ}</div><h2 class="disp">Το ηχείο είναι έτοιμο</h2><p class="spkcap" id="spkCap">Μόλις ξεκινήσει το παιχνίδι, ο παρουσιαστής θα μιλάει από εδώ. Αφήστε την οθόνη ανοιχτή και τη σελίδα μπροστά.</p>
+    <div class="pform"><label for="pVoiceSel">Φωνή</label><select id="pVoiceSel"></select><p class="err" id="vErr"></p><button type="button" class="btn" data-act="ptest">Δοκιμή φωνής</button></div>${back}</div>`;
 }
 function phoneHTML(g, answered) {
   if (!joined) return `<form class="ps" id="joinF"><div class="marks">${marks()}</div><h2 class="disp">Πώς σε λένε;</h2><div class="pform">
     <input id="nmIn" maxlength="16" value="${esc(ME.nm)}" placeholder="Το όνομά σου" autocomplete="off" aria-label="Όνομα">
     <div class="sw">${PCOL.map(c => `<button type="button" data-col="${c}" style="--pc:${c}" aria-label="Χρώμα" aria-pressed="${c === ME.col}"></button>`).join('')}</div>
     <label for="cdIn">Κωδικός παιχνιδιού (φαίνεται στην τηλεόραση)</label><input id="cdIn" inputmode="numeric" pattern="[0-9]*" maxlength="4" value="${esc(ME.code)}" placeholder="0000" autocomplete="off">
+    <label class="ck"><input type="checkbox" id="spkIn"${ME.spk ? ' checked' : ''}> Να μιλάει ο παρουσιαστής από αυτό το κινητό</label>
     <button class="go disp">Μπαίνω!</button><p class="err" id="nmErr"></p></div><button type="button" class="link" data-act="role">Αυτή η συσκευή είναι η τηλεόραση;</button></form>`;
   const back = '<button class="link" data-act="rename">Αλλαγή ονόματος ή κωδικού</button>';
-  if (net === 'none') return msg('Δεν μπορώ να συνδεθώ', 'Δεν φόρτωσε η σύνδεση. Έλεγξε ότι έχεις internet και ανανέωσε τη σελίδα. Μέχρι τότε, πες την απάντηση δυνατά!', back);
-  if (net === 'notfound') return msg('Δεν βρέθηκε το παιχνίδι', `Δεν υπάρχει ανοιχτό παιχνίδι με κωδικό ${esc(ME.code)}. Έλεγξε τον κωδικό στην τηλεόραση. Ξαναδοκιμάζω μόνο μου…`, back);
-  if (net !== 'ok' || !g) return msg('Σύνδεση…', 'Συνδέομαι με την τηλεόραση.', back);
+  if (net !== 'ok' || !g) return netHTML(back);
   const me = meRank(g), o = Array.isArray(g.o) ? g.o : [], line = `Θέση ${me.rank} από ${me.of}, με ${me.score} πόντους`;
   const ca = Number.isInteger(g.ca) && g.ca >= 0 && g.ca < 4 ? g.ca : null;
   const correct = ca !== null ? `${LET[ca]}: ${esc(o[ca])}` : '';
   switch (g.ph) {
-    case 'lobby': return `<div class="ps">${av({ name: ME.nm, col: ME.col })}<h2 class="disp">Είσαι μέσα!</h2><p>Κοίτα την τηλεόραση. Το παιχνίδι ξεκινάει σε λίγο.</p>${back}</div>`;
+    case 'lobby': return `<div class="ps">${av({ name: ME.nm, col: ME.col })}<h2 class="disp">Είσαι μέσα!</h2><p>Κοίτα την τηλεόραση. Το παιχνίδι ξεκινάει σε λίγο.${ME.spk ? ' Ο παρουσιαστής θα μιλάει από αυτό το κινητό, οπότε δυνάμωσε την ένταση.' : ''}</p>${ME.spk ? '<button class="btn" data-act="ptest">Δοκιμή φωνής</button><p class="err" id="vErr"></p>' : ''}${back}</div>`;
     case 'intro': return msg('Ετοιμάσου!', 'Ο παρουσιαστής καλωσορίζει τους παίκτες.');
     case 'question':
       if (answered) return `<div class="res k${myA.c}"><span class="shp">${SH[myA.c]}</span><h2 class="disp">Κλείδωσε!</h2><p>${LET[myA.c]}: ${esc(o[myA.c])}</p><p>Περίμενε το αποτέλεσμα στην τηλεόραση.</p></div>`;
@@ -908,19 +1033,27 @@ $('pMain').addEventListener('click', e => {
   else if (b.dataset.col) { ME.col = cleanCol(b.dataset.col); b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); }
   else if (b.dataset.act === 'rename') { joined = false; try { pConn?.close(); } catch (e) {} pConn = null; HOST = null; renderPhone(true); }
   else if (b.dataset.act === 'role') switchRole();
+  else if (b.dataset.act === 'ptest') { const v = myVoice(); if (v) speakLocal('Καλησπέρα σας! Είμαι ο παρουσιαστής σας απόψε. Καλή επιτυχία σε όλους!', v, on => { pSpeaking = on; updSpkView(); }); else fillPhoneVoice(); }
 });
+$('pMain').addEventListener('change', e => { if (e.target.id === 'pVoiceSel') { ME.voice = e.target.value; LS.set('kq-me', ME); sendHello(); } });
 $('pMain').addEventListener('submit', e => {
   e.preventDefault();
-  const nm = cleanName($('nmIn').value), cd = $('cdIn').value.replace(/\D/g, '');
-  if (!nm) { $('nmErr').textContent = 'Γράψε ένα όνομα.'; return; }
-  if (cd.length !== 4) { $('nmErr').textContent = 'Ο κωδικός έχει 4 ψηφία και φαίνεται στην τηλεόραση.'; return; }
-  ME.nm = nm; ME.code = cd; LS.set('kq-me', ME); joined = true; keepAwake();
+  const err = t => { $('nmErr').textContent = t; };
+  const cd = ($('cdIn')?.value || '').replace(/\D/g, '');
+  if (role === 'phone') {
+    const nm = cleanName($('nmIn').value);
+    if (!nm) return err('Γράψε ένα όνομα.');
+    ME.nm = nm; ME.spk = !!$('spkIn')?.checked;
+  }
+  if (cd.length !== 4) return err('Ο κωδικός έχει 4 ψηφία και φαίνεται στην τηλεόραση.');
+  ME.code = cd; LS.set('kq-me', ME); joined = true; keepAwake();
+  if (iSpeak()) primeSpeech();
   phoneConnect(); renderPhone(true);
 });
 
 /* ---------- boot ---------- */
 const saved = LS.get('kq-role');
-setRole(urlCode ? 'phone' : (saved === 'tv' || saved === 'phone') ? saved : null);
+setRole(urlCode ? 'phone' : ['tv', 'phone', 'spk'].includes(saved) ? saved : null);
 }
 </script>
 </body>
